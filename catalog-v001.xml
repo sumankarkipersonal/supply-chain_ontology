@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="Imports Wizard Entry" name="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-wikidata" uri="wikidata_links.ttl"/>
+    <uri id="Imports Wizard Entry" name="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-gold" uri="gold_individuals.ttl"/>
+    <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public" xml:base="">
+        <uri id="Automatically generated entry, Timestamp=1795260397409" name="duplicate:http://www.semanticweb.org/dell/ontologies/2026/10/supplychain" uri="supplychain.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1795260397409" name="duplicate:http://www.semanticweb.org/dell/ontologies/2026/10/supplychain" uri="supplychain_main.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1795260397409" name="shadowed:http://www.semanticweb.org/dell/ontologies/2026/10/supplychain" uri="shacl/supplychain_main.owl"/>
+    </group>
+</catalog>

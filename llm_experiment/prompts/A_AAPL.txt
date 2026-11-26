@@ -1,0 +1,23 @@
+You will read passages from the annual 10-K report filed by Apple Inc.
+
+Task: list the supplier dependencies described in the passages.
+- "supplier" is the company that is depended on; "supplier_text" is how it is written in the passage.
+- If a passage describes a dependency but no supplier is named, set "supplier" and "supplier_text" to null.
+- "dependency_type" must be one of: manufacturing, component, single-source, geographic, service, merchandise, raw-material.
+
+Answer ONLY with a JSON array, no other text. Each item must have exactly these fields:
+{"passage_id": "...", "dependent_company": "...", "supplier": "...", "supplier_text": "...", "dependency_type": "..."}
+
+Format example (fictional companies, not related to the passages):
+[
+  {"passage_id": "XYZ-P01", "dependent_company": "Acme Corp", "supplier": "Widget Foundry Ltd", "supplier_text": "Widget Foundry", "dependency_type": "manufacturing"},
+  {"passage_id": "XYZ-P02", "dependent_company": "Acme Corp", "supplier": null, "supplier_text": null, "dependency_type": "component"}
+]
+
+PASSAGES:
+
+[AAPL-P01]
+A significant majority of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, in addition to sourcing from partners and facilities in the U.S. The Company relies on single-source partners in the U.S., Asia and Europe to supply and manufacture many components, and on partners primarily located in Asia for final assembly of substantially all of the Company’s hardware products. The Company has also outsourced much of its transportation and logistics management. While these arrangements can lower operating costs, they also reduce the Company’s direct control over production and distribution. Such diminished control has from time to time had, and may in the future have, an adverse effect on the cost, quality or quantity of products manufactured or services provided, or the Company’s flexibility to respond to changing conditions.
+
+[AAPL-P03]
+Apple relies on single-source partners in the U.S., Asia and Europe to supply and manufacture components.

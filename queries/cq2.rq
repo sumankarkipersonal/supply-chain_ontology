@@ -1,0 +1,8 @@
+CQ2	Which companies depend on supplier Y?
+
+Company and (dependsOn value TSMC)
+
+
+SELECT DISTINCT ?company
+WHERE { ?r :relationObject :TSMC ; :relationSubject ?company . }
+

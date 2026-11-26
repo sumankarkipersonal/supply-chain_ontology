@@ -1,0 +1,22 @@
+CQ6	Which positions in portfolio P are exposed to more than one event or more than one supplier?
+SELECT ?pos (COUNT(DISTINCT ?supplier) AS ?suppliers)
+WHERE {
+  :Portfolio_Demo :hasPosition ?pos .
+  ?pos :heldIn ?c .
+  ?r :relationSubject ?c ; :relationObject ?supplier .
+}
+GROUP BY ?pos
+HAVING (COUNT(DISTINCT ?supplier) > 1)
+
+
+
+SELECT ?pos (COUNT(DISTINCT ?event) AS ?events)
+WHERE {
+  :Portfolio_Demo :hasPosition ?pos .
+  ?pos :heldIn ?c .
+  ?r :relationSubject ?c ; :relationObject ?s .
+  ?event :affects ?s .
+}
+GROUP BY ?pos
+HAVING (COUNT(DISTINCT ?event) > 1)
+

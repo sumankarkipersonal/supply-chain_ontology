@@ -1,0 +1,9 @@
+CQ9*	Which dependencies are supported by more than one passage ?
+
+SELECT ?company ?supplier (COUNT(DISTINCT ?p) AS ?passages) (COUNT(DISTINCT ?f) AS ?filings)
+WHERE {
+  ?r :relationSubject ?company ; :relationObject ?supplier ; :supportedBy ?p .
+  ?p :partOfFiling ?f .
+}
+GROUP BY ?company ?supplier
+HAVING (COUNT(DISTINCT ?p) > 1)

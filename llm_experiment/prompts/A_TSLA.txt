@@ -1,0 +1,35 @@
+You will read passages from the annual 10-K report filed by Tesla, Inc.
+
+Task: list the supplier dependencies described in the passages.
+- "supplier" is the company that is depended on; "supplier_text" is how it is written in the passage.
+- If a passage describes a dependency but no supplier is named, set "supplier" and "supplier_text" to null.
+- "dependency_type" must be one of: manufacturing, component, single-source, geographic, service, merchandise, raw-material.
+
+Answer ONLY with a JSON array, no other text. Each item must have exactly these fields:
+{"passage_id": "...", "dependent_company": "...", "supplier": "...", "supplier_text": "...", "dependency_type": "..."}
+
+Format example (fictional companies, not related to the passages):
+[
+  {"passage_id": "XYZ-P01", "dependent_company": "Acme Corp", "supplier": "Widget Foundry Ltd", "supplier_text": "Widget Foundry", "dependency_type": "manufacturing"},
+  {"passage_id": "XYZ-P02", "dependent_company": "Acme Corp", "supplier": null, "supplier_text": null, "dependency_type": "component"}
+]
+
+PASSAGES:
+
+[TSLA-P01]
+We are dependent on the continued supply of lithium-ion battery cells for our vehicles and energy storage products, and we will require substantially more cells to grow our business according to our plans. Currently, we rely on suppliers such as Panasonic and Contemporary Amperex Technology Co. Limited (CATL) for these cells. We have to date fully qualified only a very limited number of such suppliers and have limited flexibility in changing suppliers. Any disruption in the supply of battery cells from our suppliers could limit production of our vehicles and energy storage products.
+
+[TSLA-P02]
+Our products use parts sourced from thousands of suppliers globally. We have developed close relationships with key partners that supply battery cells, electronics and complex vehicle assemblies. Certain components purchased from these suppliers are shared or are similar across many product lines, allowing us to take advantage of pricing efficiencies through economies of scale.
+
+[TSLA-P03]
+As is the case for some OEM companies, some of our procured components and systems are sourced from single suppliers. Where multiple sources are available for certain key components, we work to qualify multiple suppliers for them where it is sensible to do so in order to minimize potential production risks due to disruptions in their supply. We also mitigate risk by maintaining safety stock for key parts and assemblies and die banks for components with lengthy procurement lead times.
+
+[TSLA-P04]
+To support our businesses in clean energy and transport and autonomous robots, we are investing in and developing the necessary supporting infrastructure. This includes additional compute hardware to better enable the massive amounts of field data captured by our vehicles to continually train and improve these artificial neural networks for real-world performance. In 2025, we further expanded Cortex, our training cluster at Gigafactory Texas, and announced a new collaboration with Samsung to manufacture advanced semiconductors for AI inference and training in the U.S.
+
+[TSLA-P05]
+We use lithium-ion cells in our high voltage battery packs in our vehicles and energy storage products. The use, storage and disposal of our battery packs are regulated under existing laws and are the subject of ongoing regulatory changes that may add additional requirements in the future. We have agreements with third party battery recycling companies to recycle our battery packs, and we are also piloting our own recycling technology.
+
+[TSLA-P06]
+Our products use various raw materials including aluminum, steel, lithium, nickel and copper. Pricing for these materials is governed by market conditions and may fluctuate due to various factors outside of our control, such as supply and demand and market speculation. We strive to execute long-term supply contracts for such materials at competitive pricing when feasible, and actively manage supply of raw materials to meet the needs of our operations.

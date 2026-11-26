@@ -1,0 +1,35 @@
+You will read passages from the annual 10-K report filed by Advanced Micro Devices, Inc.
+
+Task: list the supplier dependencies described in the passages.
+- "supplier" is the company that is depended on; "supplier_text" is how it is written in the passage.
+- If a passage describes a dependency but no supplier is named, set "supplier" and "supplier_text" to null.
+- "dependency_type" must be one of: manufacturing, component, single-source, geographic, service, merchandise, raw-material.
+
+Answer ONLY with a JSON array, no other text. Each item must have exactly these fields:
+{"passage_id": "...", "dependent_company": "...", "supplier": "...", "supplier_text": "...", "dependency_type": "..."}
+
+Format example (fictional companies, not related to the passages):
+[
+  {"passage_id": "XYZ-P01", "dependent_company": "Acme Corp", "supplier": "Widget Foundry Ltd", "supplier_text": "Widget Foundry", "dependency_type": "manufacturing"},
+  {"passage_id": "XYZ-P02", "dependent_company": "Acme Corp", "supplier": null, "supplier_text": null, "dependency_type": "component"}
+]
+
+PASSAGES:
+
+[AMD-P01]
+We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.
+
+[AMD-P02]
+We outsource board-level graphics product manufacturing to third-party manufacturers.
+
+[AMD-P03]
+Wafers for our products are either sorted by the foundry or delivered by the foundry to our assembly, test, mark and packaging (ATMP) partners or subcontractors located in the Asia-Pacific region, who package and test our final semiconductor products. We are party to two ATMP joint ventures (collectively, the ATMP JVs) with Tongfu Microelectronics Co., Ltd. The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.
+
+[AMD-P04]
+We also rely on third-party manufacturers to assemble, test, mark and pack (ATMP) our products.
+
+[AMD-P05]
+Moreover, we rely on TSMC, UMC and our other foundries to produce wafers with competitive performance attributes for our IC products.
+
+[AMD-P06]
+Dependence on a sole supplier or a limited number of suppliers exacerbates these risks.

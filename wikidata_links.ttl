@@ -1,0 +1,80 @@
+@prefix sc: <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#> .
+@prefix c: <http://www.co-ode.org/ontologies/ont.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+<http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-wikidata> a owl:Ontology ;
+    rdfs:comment "Links companies to Wikidata items and adds their Wikidata country (property P17). Retrieved from wikidata.org on 20 November 2026. Fabrinet had no Wikidata item and is not linked." .
+
+skos:exactMatch a owl:AnnotationProperty ;
+    rdfs:label "exact match" ;
+    rdfs:comment "Links a company to the Wikidata item for the same company. An annotation, so it does not affect reasoning." .
+
+sc:wikidataCountry a owl:DatatypeProperty ;
+    rdfs:label "Wikidata country" ;
+    rdfs:comment "Country of the company as recorded in Wikidata (P17). Not functional: Wikidata may list more than one." ;
+    rdfs:domain c:Company ;
+    rdfs:range xsd:string .
+
+sc:NVIDIA skos:exactMatch wd:Q182477 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Apple skos:exactMatch wd:Q312 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Boeing skos:exactMatch wd:Q66 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Intel skos:exactMatch wd:Q248 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Walmart skos:exactMatch wd:Q483551 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Tesla skos:exactMatch wd:Q478214 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:AMD skos:exactMatch wd:Q128896 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Qualcomm skos:exactMatch wd:Q544847 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:TSMC skos:exactMatch wd:Q713418 ;
+    sc:wikidataCountry "Taiwan"^^xsd:string .
+sc:Samsung skos:exactMatch wd:Q20718 ;
+    sc:wikidataCountry "South Korea"^^xsd:string .
+sc:SKHynix skos:exactMatch wd:Q370719 ;
+    sc:wikidataCountry "South Korea"^^xsd:string .
+sc:Micron skos:exactMatch wd:Q1197548 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:HonHai skos:exactMatch wd:Q463094 ;
+    sc:wikidataCountry "Taiwan"^^xsd:string .
+sc:Wistron skos:exactMatch wd:Q441821 ;
+    sc:wikidataCountry "Taiwan"^^xsd:string .
+sc:ASML skos:exactMatch wd:Q297879 ;
+    sc:wikidataCountry "Netherlands"^^xsd:string .
+sc:GlobalFoundries skos:exactMatch wd:Q691592 ;
+    sc:wikidataCountry "United States"^^xsd:string ;
+    sc:wikidataCountry "Cayman Islands"^^xsd:string .
+sc:UMC skos:exactMatch wd:Q143616 ;
+    sc:wikidataCountry "Taiwan"^^xsd:string .
+sc:Tongfu skos:exactMatch wd:Q104480285 ;
+    sc:wikidataCountry "People's Republic of China"^^xsd:string .
+sc:SPIL skos:exactMatch wd:Q17144171 ;
+    sc:wikidataCountry "Taiwan"^^xsd:string .
+sc:KYEC skos:exactMatch wd:Q117262637 ;
+    sc:wikidataCountry "Taiwan"^^xsd:string .
+sc:Amkor skos:exactMatch wd:Q472536 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:ASE skos:exactMatch wd:Q25054159 ;
+    sc:wikidataCountry "Taiwan"^^xsd:string .
+sc:STATSChipPAC skos:exactMatch wd:Q30265956 ;
+    sc:wikidataCountry "Singapore"^^xsd:string .
+sc:Visa skos:exactMatch wd:Q328840 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Mastercard skos:exactMatch wd:Q489921 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:AmericanExpress skos:exactMatch wd:Q194360 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Discover skos:exactMatch wd:Q5281775 ;
+    sc:wikidataCountry "United States"^^xsd:string .
+sc:Panasonic skos:exactMatch wd:Q53247 ;
+    sc:wikidataCountry "Japan"^^xsd:string .
+sc:CATL skos:exactMatch wd:Q18653563 ;
+    sc:wikidataCountry "People's Republic of China"^^xsd:string .

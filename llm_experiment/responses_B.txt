@@ -1,0 +1,176 @@
+=== B_NVDA ===
+[ { "passage_id": "NVDA-P01", "dependent_company": "NVIDIA Corporation",
+"supplier": null, "supplier_text": null, "dependency_type": "manufacturing" }, {
+"passage_id": "NVDA-P02", "dependent_company": "NVIDIA Corporation", "supplier":
+"Taiwan Semiconductor Manufacturing Company Limited", "supplier_text": "Taiwan
+Semiconductor Manufacturing Company Limited", "dependency_type": "manufacturing"
+}, { "passage_id": "NVDA-P02", "dependent_company": "NVIDIA Corporation",
+"supplier": "Samsung Electronics Co., Ltd.", "supplier_text": "Samsung
+Electronics Co., Ltd.", "dependency_type": "manufacturing" }, { "passage_id":
+"NVDA-P03", "dependent_company": "NVIDIA Corporation", "supplier": "SK Hynix
+Inc.", "supplier_text": "SK Hynix Inc.", "dependency_type": "component" }, {
+"passage_id": "NVDA-P03", "dependent_company": "NVIDIA Corporation", "supplier":
+"Micron Technology, Inc.", "supplier_text": "Micron Technology, Inc.",
+"dependency_type": "component" }, { "passage_id": "NVDA-P03",
+"dependent_company": "NVIDIA Corporation", "supplier": "Samsung Electronics Co.,
+Ltd.", "supplier_text": "Samsung", "dependency_type": "component" }, {
+"passage_id": "NVDA-P04", "dependent_company": "NVIDIA Corporation", "supplier":
+"Hon Hai Precision Industry Co., Ltd.", "supplier_text": "Hon Hai Precision
+Industry Co., Ltd.", "dependency_type": "manufacturing" }, { "passage_id":
+"NVDA-P04", "dependent_company": "NVIDIA Corporation", "supplier": "Wistron
+Corporation", "supplier_text": "Wistron Corporation", "dependency_type":
+"manufacturing" }, { "passage_id": "NVDA-P04", "dependent_company": "NVIDIA
+Corporation", "supplier": "Fabrinet", "supplier_text": "Fabrinet",
+"dependency_type": "manufacturing" }, { "passage_id": "NVDA-P05",
+"dependent_company": "NVIDIA Corporation", "supplier": null, "supplier_text":
+null, "dependency_type": "raw-material" }, { "passage_id": "NVDA-P06",
+"dependent_company": "NVIDIA Corporation", "supplier": null, "supplier_text":
+null, "dependency_type": "geographic" } ]
+
+
+=== B_AAPL ===
+[ { "passage_id": "AAPL-P01", "dependent_company": "Apple Inc.", "supplier":
+null, "supplier_text": null, "dependency_type": "manufacturing" }, {
+"passage_id": "AAPL-P03", "dependent_company": "Apple Inc.", "supplier": null,
+"supplier_text": null, "dependency_type": "single-source" } ]
+
+
+=== B_BA ===
+[ { "passage_id": "BA-P01", "dependent_company": "The Boeing Company",
+"supplier": null, "supplier_text": null, "dependency_type": "manufacturing" } ]
+
+
+=== B_INTC ===
+[ { "passage_id": "INTC-P01", "dependent_company": "Intel Corporation",
+"supplier": "ASML Holding N.V.", "supplier_text": "ASML", "dependency_type":
+"single-source" }, { "passage_id": "INTC-P02", "dependent_company": "Intel
+Corporation", "supplier": null, "supplier_text": null, "dependency_type":
+"manufacturing" }, { "passage_id": "INTC-P03", "dependent_company": "Intel
+Corporation", "supplier": null, "supplier_text": null, "dependency_type":
+"manufacturing" }, { "passage_id": "INTC-P04", "dependent_company": "Intel
+Corporation", "supplier": "ASML Holding N.V.", "supplier_text": "ASML Holding
+N.V.", "dependency_type": "single-source" }, { "passage_id": "INTC-P04",
+"dependent_company": "Intel Corporation", "supplier": "Taiwan Semiconductor
+Manufacturing Company Limited", "supplier_text": "TSMC", "dependency_type":
+"single-source" }, { "passage_id": "INTC-P05", "dependent_company": "Intel
+Corporation", "supplier": "Taiwan Semiconductor Manufacturing Company Limited",
+"supplier_text": "TSMC", "dependency_type": "component" }, { "passage_id":
+"INTC-P06", "dependent_company": "Intel Corporation", "supplier": "Taiwan
+Semiconductor Manufacturing Company Limited", "supplier_text": "TSMC",
+"dependency_type": "manufacturing" }, { "passage_id": "INTC-P06",
+"dependent_company": "Intel Corporation", "supplier": "Samsung Electronics Co.,
+Ltd.", "supplier_text": "Samsung", "dependency_type": "manufacturing" } ]
+
+
+=== B_WMT ===
+[ { "passage_id": "WMT-P01", "dependent_company": "Walmart Inc.", "supplier":
+null, "supplier_text": null, "dependency_type": "merchandise" }, { "passage_id":
+"WMT-P02", "dependent_company": "Walmart Inc.", "supplier": null,
+"supplier_text": null, "dependency_type": "service" }, { "passage_id":
+"WMT-P03", "dependent_company": "Walmart Inc.", "supplier": "Visa Inc.",
+"supplier_text": "Visa", "dependency_type": "service" }, { "passage_id":
+"WMT-P03", "dependent_company": "Walmart Inc.", "supplier": "Mastercard
+Incorporated", "supplier_text": "Mastercard", "dependency_type": "service" }, {
+"passage_id": "WMT-P03", "dependent_company": "Walmart Inc.", "supplier":
+"American Express Company", "supplier_text": "American Express",
+"dependency_type": "service" }, { "passage_id": "WMT-P03", "dependent_company":
+"Walmart Inc.", "supplier": "Discover Financial Services", "supplier_text":
+"Discover", "dependency_type": "service" }, { "passage_id": "WMT-P05",
+"dependent_company": "Walmart Inc.", "supplier": null, "supplier_text": null,
+"dependency_type": "merchandise" }, { "passage_id": "WMT-P06",
+"dependent_company": "Walmart Inc.", "supplier": null, "supplier_text": null,
+"dependency_type": "service" } ]
+
+
+=== B_TSLA ===
+[ { "passage_id": "TSLA-P01", "dependent_company": "Tesla, Inc.", "supplier":
+"Panasonic Holdings Corporation", "supplier_text": "Panasonic",
+"dependency_type": "component" }, { "passage_id": "TSLA-P01",
+"dependent_company": "Tesla, Inc.", "supplier": "Contemporary Amperex Technology
+Co. Limited", "supplier_text": "Contemporary Amperex Technology Co. Limited",
+"dependency_type": "component" }, { "passage_id": "TSLA-P02",
+"dependent_company": "Tesla, Inc.", "supplier": null, "supplier_text": null,
+"dependency_type": "component" }, { "passage_id": "TSLA-P03",
+"dependent_company": "Tesla, Inc.", "supplier": null, "supplier_text": null,
+"dependency_type": "single-source" }, { "passage_id": "TSLA-P04",
+"dependent_company": "Tesla, Inc.", "supplier": "Samsung Electronics Co., Ltd.",
+"supplier_text": "Samsung", "dependency_type": "manufacturing" }, {
+"passage_id": "TSLA-P05", "dependent_company": "Tesla, Inc.", "supplier": null,
+"supplier_text": null, "dependency_type": "service" }, { "passage_id":
+"TSLA-P06", "dependent_company": "Tesla, Inc.", "supplier": null,
+"supplier_text": null, "dependency_type": "raw-material" } ]
+
+
+=== B_AMD ===
+[ { "passage_id": "AMD-P01", "dependent_company": "Advanced Micro Devices,
+Inc.", "supplier": "Taiwan Semiconductor Manufacturing Company Limited",
+"supplier_text": "Taiwan Semiconductor Manufacturing Company Limited",
+"dependency_type": "manufacturing" }, { "passage_id": "AMD-P01",
+"dependent_company": "Advanced Micro Devices, Inc.", "supplier":
+"GLOBALFOUNDRIES Inc.", "supplier_text": "GLOBALFOUNDRIES Inc.",
+"dependency_type": "manufacturing" }, { "passage_id": "AMD-P01",
+"dependent_company": "Advanced Micro Devices, Inc.", "supplier": "United
+Microelectronics Corporation", "supplier_text": "United Microelectronics
+Corporation", "dependency_type": "manufacturing" }, { "passage_id": "AMD-P01",
+"dependent_company": "Advanced Micro Devices, Inc.", "supplier": "Samsung
+Electronics Co., Ltd.", "supplier_text": "Samsung Electronics Co., Ltd.",
+"dependency_type": "manufacturing" }, { "passage_id": "AMD-P02",
+"dependent_company": "Advanced Micro Devices, Inc.", "supplier": null,
+"supplier_text": null, "dependency_type": "manufacturing" }, { "passage_id":
+"AMD-P03", "dependent_company": "Advanced Micro Devices, Inc.", "supplier":
+"Tongfu Microelectronics Co., Ltd.", "supplier_text": "Tongfu Microelectronics
+Co., Ltd.", "dependency_type": "manufacturing" }, { "passage_id": "AMD-P03",
+"dependent_company": "Advanced Micro Devices, Inc.", "supplier": "Siliconware
+Precision Industries Ltd.", "supplier_text": "Siliconware Precision Industries
+Ltd.", "dependency_type": "manufacturing" }, { "passage_id": "AMD-P03",
+"dependent_company": "Advanced Micro Devices, Inc.", "supplier": "King Yuan
+Electronics Company", "supplier_text": "King Yuan Electronics Company",
+"dependency_type": "manufacturing" }, { "passage_id": "AMD-P04",
+"dependent_company": "Advanced Micro Devices, Inc.", "supplier": null,
+"supplier_text": null, "dependency_type": "manufacturing" }, { "passage_id":
+"AMD-P05", "dependent_company": "Advanced Micro Devices, Inc.", "supplier":
+"Taiwan Semiconductor Manufacturing Company Limited", "supplier_text": "TSMC",
+"dependency_type": "manufacturing" }, { "passage_id": "AMD-P05",
+"dependent_company": "Advanced Micro Devices, Inc.", "supplier": "United
+Microelectronics Corporation", "supplier_text": "UMC", "dependency_type":
+"manufacturing" }, { "passage_id": "AMD-P06", "dependent_company": "Advanced
+Micro Devices, Inc.", "supplier": null, "supplier_text": null,
+"dependency_type": "single-source" } ] [ { "passage_id": "BA-P01",
+"dependent_company": "The Boeing Company", "supplier": null, "supplier_text":
+null, "dependency_type": "manufacturing" } ]
+
+
+=== B_QCOM ===
+[ { "passage_id": "QCOM-P01", "dependent_company": "Qualcomm Incorporated",
+"supplier": "Taiwan Semiconductor Manufacturing Company Limited",
+"supplier_text": "Taiwan Semiconductor Manufacturing Company",
+"dependency_type": "manufacturing" }, { "passage_id": "QCOM-P01",
+"dependent_company": "Qualcomm Incorporated", "supplier": "Samsung Electronics
+Co., Ltd.", "supplier_text": "Samsung Electronics", "dependency_type":
+"manufacturing" }, { "passage_id": "QCOM-P01", "dependent_company": "Qualcomm
+Incorporated", "supplier": "GLOBALFOUNDRIES Inc.", "supplier_text":
+"GlobalFoundries", "dependency_type": "manufacturing" }, { "passage_id":
+"QCOM-P02", "dependent_company": "Qualcomm Incorporated", "supplier": "Micron
+Technology, Inc.", "supplier_text": "Micron Technology", "dependency_type":
+"component" }, { "passage_id": "QCOM-P02", "dependent_company": "Qualcomm
+Incorporated", "supplier": "Samsung Electronics Co., Ltd.", "supplier_text":
+"Samsung Electronics", "dependency_type": "component" }, { "passage_id":
+"QCOM-P03", "dependent_company": "Qualcomm Incorporated", "supplier": "Amkor
+Technology, Inc.", "supplier_text": "Amkor Technology", "dependency_type":
+"manufacturing" }, { "passage_id": "QCOM-P03", "dependent_company": "Qualcomm
+Incorporated", "supplier": "Advanced Semiconductor Engineering, Inc.",
+"supplier_text": "Advanced Semiconductor Engineering", "dependency_type":
+"manufacturing" }, { "passage_id": "QCOM-P03", "dependent_company": "Qualcomm
+Incorporated", "supplier": "Siliconware Precision Industries Ltd.",
+"supplier_text": "Siliconware Precision Industries", "dependency_type":
+"manufacturing" }, { "passage_id": "QCOM-P03", "dependent_company": "Qualcomm
+Incorporated", "supplier": "STATS ChipPAC Ltd.", "supplier_text": "STATS
+ChipPAC", "dependency_type": "manufacturing" }, { "passage_id": "QCOM-P04",
+"dependent_company": "Qualcomm Incorporated", "supplier": null, "supplier_text":
+null, "dependency_type": "geographic" }, { "passage_id": "QCOM-P05",
+"dependent_company": "Qualcomm Incorporated", "supplier": null, "supplier_text":
+null, "dependency_type": "manufacturing" }, { "passage_id": "QCOM-P06",
+"dependent_company": "Qualcomm Incorporated", "supplier": null, "supplier_text":
+null, "dependency_type": "single-source" } ]
+
+

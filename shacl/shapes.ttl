@@ -1,0 +1,154 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sc:  <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#> .
+@prefix c:   <http://www.co-ode.org/ontologies/ont.owl#> .
+@prefix shp: <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-shapes#> .
+
+# SHACL shapes for validating supply relations (gold and LLM-extracted).
+# SHACL works under a closed-world reading: it reports what is missing or wrong,
+# where the OWL reasoner would instead infer new facts.
+
+<http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-shapes>
+    a owl:Ontology ;
+    sh:declare [ sh:prefix "sc" ; sh:namespace "http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#"^^xsd:anyURI ] ,
+               [ sh:prefix "c"  ; sh:namespace "http://www.co-ode.org/ontologies/ont.owl#"^^xsd:anyURI ] .
+
+###############################################################
+# R1-R7: every supply relation
+###############################################################
+
+shp:SupplyRelationShape
+    a sh:NodeShape ;
+    rdfs:label "Supply relation shape" ;
+    sh:targetClass c:SupplyRelation , c:GoldSupplyRelation , c:LLMExtractedSupplyRelation ;
+
+    # R1: exactly one dependent company, and it must be typed as a Company
+    sh:property [
+        sh:path sc:relationSubject ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class c:Company ;
+        sh:message "R1: a relation needs exactly one subject, and it must be a Company." ] ;
+
+    # R2: at most one supplier, and it must be typed as a Company (catches products used as suppliers)
+    sh:property [
+        sh:path sc:relationObject ;
+        sh:maxCount 1 ;
+        sh:class c:Company ;
+        sh:message "R2: the supplier must be a single Company (wrong entity type)." ] ;
+
+    # R3: a company cannot depend on itself
+    sh:property [
+        sh:path sc:relationSubject ;
+        sh:disjoint sc:relationObject ;
+        sh:message "R3: self-dependency, the subject and supplier are the same company." ] ;
+
+    # R4: dependency type must come from the closed list
+    sh:property [
+        sh:path sc:hasDependencyType ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( c:Manufacturing c:Component c:SingleSource c:Geographic c:Service c:Merchandise c:RawMaterial ) ;
+        sh:message "R4: dependency type is missing or not in the controlled list." ] ;
+
+    # R5: every relation must cite an evidence passage
+    sh:property [
+        sh:path sc:supportedBy ;
+        sh:minCount 1 ;
+        sh:class c:Passage ;
+        sh:message "R5: no evidence passage is given." ] ;
+
+    # R6: evidence span - the supplier wording must occur in the passage (CQ10: hallucination / over-reading)
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R6: supplier mention '{?mention}' does not occur in the evidence passage." ;
+        sh:prefixes <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-shapes> ;
+        sh:select """
+            SELECT $this ?mention
+            WHERE {
+                $this sc:objectMention ?mention ;
+                      sc:supportedBy ?p .
+                ?p sc:passageText ?text .
+                FILTER (!CONTAINS(LCASE(STR(?text)), LCASE(STR(?mention))))
+            }
+        """ ] ;
+
+    # R7: direction - the dependent company must be the company that filed the evidence (CQ11: reversed direction)
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R7: direction error, the subject {?subject} did not file the evidence; the filer is {?filer}." ;
+        sh:prefixes <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-shapes> ;
+        sh:select """
+            SELECT $this ?subject ?filer
+            WHERE {
+                $this sc:relationSubject ?subject ;
+                      sc:supportedBy ?p .
+                ?p sc:partOfFiling ?f .
+                ?f sc:filedBy ?filer .
+                FILTER (?subject != ?filer)
+            }
+        """ ] ;
+
+    # R8: a named relation must say how the supplier was mentioned, so R6 can check it
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "R8: a supplier is given but no objectMention records its wording in the passage." ;
+        sh:prefixes <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-shapes> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this sc:relationObject ?o .
+                FILTER NOT EXISTS { $this sc:objectMention ?m }
+            }
+        """ ] .
+
+###############################################################
+# R9: unnamed relations (closed-world version of the OWL max 0 axiom)
+###############################################################
+
+shp:UnNamedRelationShape
+    a sh:NodeShape ;
+    rdfs:label "Unnamed relation shape" ;
+    sh:targetClass c:UnNamedSupplyRelation ;
+    sh:property [
+        sh:path sc:relationObject ;
+        sh:maxCount 0 ;
+        sh:message "R9: an unnamed relation must not name a supplier." ] ;
+    sh:property [
+        sh:path sc:objectMention ;
+        sh:maxCount 0 ;
+        sh:message "R9: an unnamed relation must not have a supplier mention." ] .
+
+###############################################################
+# R10: LLM relations must record which run produced them
+###############################################################
+
+shp:LLMRelationShape
+    a sh:NodeShape ;
+    rdfs:label "LLM relation shape" ;
+    sh:targetClass c:LLMExtractedSupplyRelation ;
+    sh:property [
+        sh:path sc:producedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class c:ExtractionRun ;
+        sh:message "R10: an LLM relation must name exactly one extraction run." ] .
+
+###############################################################
+# R11: passages must have text and exactly one filing
+###############################################################
+
+shp:PassageShape
+    a sh:NodeShape ;
+    rdfs:label "Passage shape" ;
+    sh:targetClass c:Passage ;
+    sh:property [
+        sh:path sc:passageText ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "R11: a passage needs exactly one text." ] ;
+    sh:property [
+        sh:path sc:partOfFiling ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class c:Filing ;
+        sh:message "R11: a passage must belong to exactly one filing." ] .

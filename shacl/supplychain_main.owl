@@ -1,0 +1,894 @@
+<?xml version="1.0"?>
+
+
+<!DOCTYPE rdf:RDF [
+    <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+]>
+
+
+<rdf:RDF xmlns="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#"
+     xml:base="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain">
+        <rdfs:label>SupplyChainOntology
+</rdfs:label>
+        <owl:versionInfo>0.1</owl:versionInfo>
+        <owl:imports rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-gold"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#affects -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#affects">
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Event"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#isAffectedBy"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#dependsOn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#dependsOn">
+        <rdfs:comment>A company has a supply relation whose supplier is X, so it depends on X</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#indirectlyDependsOn"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supplies"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasSupplyRelation"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#relationObject"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#exposedToEvent -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#exposedToEvent">
+        <rdfs:comment>A portfolio holds a company whose supplier, at any tier, is hit</rdfs:comment>
+        <rdfs:comment>A portfolio holds a company that an event hits directly</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Event"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Portfolio"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasPosition"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#heldIn"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#isAffectedBy"/>
+        </owl:propertyChainAxiom>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasPosition"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#heldIn"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#indirectlyDependsOn"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#isAffectedBy"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#exposedToSupplier -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#exposedToSupplier">
+        <rdfs:comment>A portfolio holds a company that depends, at any tier, on X</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Portfolio"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasPosition"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#heldIn"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#indirectlyDependsOn"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#filedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#filedBy">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>A filing has one filer</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Filing"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasDependencyType -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasDependencyType">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>One type per relation</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasPosition -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasPosition">
+        <rdf:type rdf:resource="&owl;InverseFunctionalProperty"/>
+        <rdfs:comment>A position belongs to one portfolio</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Portfolio"/>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Position"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasSupplyRelation -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasSupplyRelation"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#heldIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#heldIn">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>A position is in one company</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Position"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#indirectlyDependsOn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#indirectlyDependsOn">
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+        <rdfs:comment>f A depends on B and B on C, A indirectly depends on C</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#isAffectedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#isAffectedBy"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#partOfFiling -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#partOfFiling">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>A passage comes from one filing</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Filing"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#producedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#producedBy">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>A relation comes from one run</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#ExtractionRun"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#LLMExtractedSupplyRelation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#relationObject -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#relationObject">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>A relation names at most one supplier, so multi-supplier passages become several relations</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#relationSubject -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#relationSubject">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>A relation has one dependent company</rdfs:comment>
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasSupplyRelation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supplies -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supplies"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supportedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supportedBy">
+        <rdfs:range rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supports"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supports -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supports"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#filingDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#filingDate">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Filing"/>
+        <rdfs:range rdf:resource="&xsd;dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#fiscalYear -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#fiscalYear">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Filing"/>
+        <rdfs:range rdf:resource="&xsd;integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#formType -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#formType">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Filing"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#legalName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#legalName">
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#modelName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#modelName">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#ExtractionRun"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#objectMention -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#objectMention">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>Exact surface form of the supplier in the passage. SHACL checks that it occurs in the evidence text.</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#passageText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#passageText">
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#promptVariant -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#promptVariant">
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#ExtractionRun"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#section -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#section">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#sourceURL -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#sourceURL">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Filing"/>
+        <rdfs:range rdf:resource="&xsd;anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#subsection -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#subsection">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#textStatus -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#textStatus">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:comment>How the passage text was checked against the filing, for example verified-exact.</rdfs:comment>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#ticker -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#ticker">
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#trickType -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#trickType">
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Company -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#Company">
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:comment>A legal entity that files a 10-K, supplies another company, or has shares held in a portfolio. Supplier and issuer are roles, not separate classes.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#DependencyType -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#DependencyType">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Geographic"/>
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#RawMaterial"/>
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Service"/>
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Manufacturing"/>
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Merchandise"/>
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#SingleSource"/>
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Component"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:comment>Closed controlled vocabulary for the kind of dependency.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Event -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#Event">
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:comment>An occurrence that can affect a company, such as a disruption or restriction.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#ExtractionRun -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#ExtractionRun">
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:comment>One execution of a language-model configuration that produced relations.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Filing -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#Filing">
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:comment>A specific SEC filing (here a 10-K) that is the source of evidence passages.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#GoldSupplyRelation -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#GoldSupplyRelation">
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supportedBy"/>
+                <owl:someValuesFrom rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.co-ode.org/ontologies/ont.owl#LLMExtractedSupplyRelation"/>
+        <rdfs:comment>A relation from the hand-labelled gold standard.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#LLMExtractedSupplyRelation -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#LLMExtractedSupplyRelation">
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#producedBy"/>
+                <owl:someValuesFrom rdf:resource="http://www.co-ode.org/ontologies/ont.owl#ExtractionRun"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A relation produced by a language model run, validated before it is trusted.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#NaturalHazardEvent -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#NaturalHazardEvent">
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Event"/>
+        <rdfs:comment>Earthquake, flood or similar hazard.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Passage -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#Passage">
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#partOfFiling"/>
+                <owl:onClass rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Filing"/>
+                <owl:qualifiedCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:qualifiedCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>An exact text excerpt from a filing that is evidence for zero or more supply relations.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Portfolio -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#Portfolio">
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:comment>A collection of positions held by an investor. Used only to infer exposure;</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Position -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#Position">
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:comment>A holding in the shares of one company within a portfolio.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#SupplyDisruptionEvent -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#SupplyDisruptionEvent">
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Event"/>
+        <rdfs:comment>Factory outage, shortage or logistics failure.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#SupplyRelation -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation">
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#relationSubject"/>
+                <owl:onClass rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+                <owl:qualifiedCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:qualifiedCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>a company depends on another company, supported by a passage. Reified so it can carry evidence, type and provenance.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#TradeRestrictionEvent -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#TradeRestrictionEvent">
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Event"/>
+        <rdfs:comment>Export control, tariff or sanction.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#UnNamedSupplyRelation -->
+
+    <owl:Class rdf:about="http://www.co-ode.org/ontologies/ont.owl#UnNamedSupplyRelation">
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#relationObject"/>
+                <owl:maxCardinality rdf:datatype="&xsd;nonNegativeInteger">0</owl:maxCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#NamedSupplyRelation"/>
+        <rdfs:comment>Evidence that a company depends on suppliers without naming any. It must not have a supplier.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#ExposedPortfolio -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#ExposedPortfolio">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Portfolio"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#exposedToEvent"/>
+                        <owl:someValuesFrom rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Event"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Portfolio"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#NamedSupplyRelation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#NamedSupplyRelation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#relationObject"/>
+                        <owl:someValuesFrom rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#SingleSourceRelation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#SingleSourceRelation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#hasDependencyType"/>
+                        <owl:hasValue rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SingleSource"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Supplier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Supplier">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#supplies"/>
+                        <owl:someValuesFrom rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Component -->
+
+    <owl:NamedIndividual rdf:about="http://www.co-ode.org/ontologies/ont.owl#Component">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+        <rdfs:label>component
+</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Geographic -->
+
+    <owl:NamedIndividual rdf:about="http://www.co-ode.org/ontologies/ont.owl#Geographic">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+        <rdfs:label>geographic
+</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Manufacturing -->
+
+    <owl:NamedIndividual rdf:about="http://www.co-ode.org/ontologies/ont.owl#Manufacturing">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+        <rdfs:label>manufacturing
+</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Merchandise -->
+
+    <owl:NamedIndividual rdf:about="http://www.co-ode.org/ontologies/ont.owl#Merchandise">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+        <rdfs:label>merchandise
+</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#RawMaterial -->
+
+    <owl:NamedIndividual rdf:about="http://www.co-ode.org/ontologies/ont.owl#RawMaterial">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+        <rdfs:label>raw-material
+</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#Service -->
+
+    <owl:NamedIndividual rdf:about="http://www.co-ode.org/ontologies/ont.owl#Service">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+        <rdfs:label>service
+</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.co-ode.org/ontologies/ont.owl#SingleSource -->
+
+    <owl:NamedIndividual rdf:about="http://www.co-ode.org/ontologies/ont.owl#SingleSource">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+        <rdfs:label>single-source
+</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#ASML -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#ASML">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <legalName rdf:datatype="&xsd;string">ASML Holding N.V.</legalName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Apple -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Apple">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <legalName rdf:datatype="&xsd;string">Apple Inc.</legalName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Event_EUV_Restriction -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Event_EUV_Restriction">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#TradeRestrictionEvent"/>
+        <affects rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#ASML"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Event_TSMC_Outage -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Event_TSMC_Outage">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#SupplyDisruptionEvent"/>
+        <rdfs:comment>Hypothetical Foundry Outage
+</rdfs:comment>
+        <affects rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#TSMC"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Intel -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Intel">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <legalName rdf:datatype="&xsd;string">Intel Corporation</legalName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#NVIDIA -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#NVIDIA">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <legalName rdf:datatype="&xsd;string">NVIDIA Corporation
+</legalName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Portfolio_Demo -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Portfolio_Demo">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Portfolio"/>
+        <hasPosition rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_INTC"/>
+        <hasPosition rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_NVDA"/>
+        <hasPosition rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_QCOM"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_INTC -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_INTC">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Position"/>
+        <heldIn rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Intel"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_NVDA -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_NVDA">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Position"/>
+        <heldIn rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#NVIDIA"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_QCOM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Pos_QCOM">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Position"/>
+        <heldIn rdf:resource="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Qualcomm"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Qualcomm -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#Qualcomm">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <legalName rdf:datatype="&xsd;string">Qualcomm Incorporated</legalName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#TSMC -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#TSMC">
+        <rdf:type rdf:resource="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+        <legalName rdf:datatype="&xsd;string">Taiwan Semiconductor Manufacturing Company</legalName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Company"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#DependencyType"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Event"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#ExtractionRun"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Filing"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Passage"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Portfolio"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Position"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#SupplyRelation"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#NaturalHazardEvent"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#SupplyDisruptionEvent"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#TradeRestrictionEvent"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="&owl;AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Component"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Geographic"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Manufacturing"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Merchandise"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#RawMaterial"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#Service"/>
+            <rdf:Description rdf:about="http://www.co-ode.org/ontologies/ont.owl#SingleSource"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 3.4.2) http://owlapi.sourceforge.net -->
+

@@ -1,0 +1,14 @@
+focus_node,rule,message,path,value
+Test_T2_Hallucinated,R6,R6: supplier mention 'Foxconn' does not occur in the evidence passage.,,Test_T2_Hallucinated
+Test_T3_Reversed,R6,R6: supplier mention 'NVIDIA' does not occur in the evidence passage.,,Test_T3_Reversed
+Test_T3_Reversed,R7,"R7: direction error, the subject http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#TSMC did not file the evidence; the filer is http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#NVIDIA.",,Test_T3_Reversed
+Test_T4_SelfDependency,R3,"R3: self-dependency, the subject and supplier are the same company.",relationSubject,NVIDIA
+Test_T4_SelfDependency,R6,R6: supplier mention 'NVIDIA' does not occur in the evidence passage.,,Test_T4_SelfDependency
+Test_T5_OverRead,R6,R6: supplier mention 'Panasonic' does not occur in the evidence passage.,,Test_T5_OverRead
+Test_T6_WrongType,R2,R2: the supplier must be a single Company (wrong entity type).,relationObject,Snapdragon
+Test_T6_WrongType,R6,R6: supplier mention 'Snapdragon' does not occur in the evidence passage.,,Test_T6_WrongType
+Test_T7_NoEvidence,R5,R5: no evidence passage is given.,supportedBy,
+Test_T8_BadType,R4,R4: dependency type is missing or not in the controlled list.,hasDependencyType,Logistics
+Test_T9_UnnamedWithSupplier,R6,R6: supplier mention 'Samsung' does not occur in the evidence passage.,,Test_T9_UnnamedWithSupplier
+Test_T9_UnnamedWithSupplier,R9,R9: an unnamed relation must not name a supplier.,relationObject,
+Test_T9_UnnamedWithSupplier,R9,R9: an unnamed relation must not have a supplier mention.,objectMention,

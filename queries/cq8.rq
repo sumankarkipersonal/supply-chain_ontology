@@ -1,0 +1,12 @@
+CQ8 For each dependency, which filing, section and passage supports it, and when was it filed?
+
+SELECT ?supplier ?section ?filingDate ?url ?text
+WHERE {
+  ?r :relationSubject :NVIDIA ;
+     :relationObject ?supplier ;
+     :supportedBy ?p .
+  ?p :section ?section ; :passageText ?text ; :partOfFiling ?f .
+  ?f :filingDate ?filingDate ; :sourceURL ?url .
+}
+
+

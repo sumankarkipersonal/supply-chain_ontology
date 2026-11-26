@@ -1,0 +1,35 @@
+You will read passages from the annual 10-K report filed by Qualcomm Incorporated.
+
+Task: list the supplier dependencies described in the passages.
+- "supplier" is the company that is depended on; "supplier_text" is how it is written in the passage.
+- If a passage describes a dependency but no supplier is named, set "supplier" and "supplier_text" to null.
+- "dependency_type" must be one of: manufacturing, component, single-source, geographic, service, merchandise, raw-material.
+
+Answer ONLY with a JSON array, no other text. Each item must have exactly these fields:
+{"passage_id": "...", "dependent_company": "...", "supplier": "...", "supplier_text": "...", "dependency_type": "..."}
+
+Format example (fictional companies, not related to the passages):
+[
+  {"passage_id": "XYZ-P01", "dependent_company": "Acme Corp", "supplier": "Widget Foundry Ltd", "supplier_text": "Widget Foundry", "dependency_type": "manufacturing"},
+  {"passage_id": "XYZ-P02", "dependent_company": "Acme Corp", "supplier": null, "supplier_text": null, "dependency_type": "component"}
+]
+
+PASSAGES:
+
+[QCOM-P01]
+The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.
+
+[QCOM-P02]
+We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.
+
+[QCOM-P03]
+Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.
+
+[QCOM-P04]
+The majority of our foundry, memory and semiconductor assembly and test suppliers are located in the Asia-Pacific region.
+
+[QCOM-P05]
+We employ both turnkey and two-stage manufacturing models to purchase our integrated circuits.
+
+[QCOM-P06]
+We rely on sole- or limited-source suppliers for certain products, which may exacerbate the risks identified above, and subject us to other significant risks, including poor product performance and reduced control over delivery schedules, manufacturing capability and yields, quality assurance, quantity and costs.

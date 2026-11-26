@@ -1,0 +1,35 @@
+You will read passages from the annual 10-K report filed by NVIDIA Corporation.
+
+Task: list the supplier dependencies described in the passages.
+- "supplier" is the company that is depended on; "supplier_text" is how it is written in the passage.
+- If a passage describes a dependency but no supplier is named, set "supplier" and "supplier_text" to null.
+- "dependency_type" must be one of: manufacturing, component, single-source, geographic, service, merchandise, raw-material.
+
+Answer ONLY with a JSON array, no other text. Each item must have exactly these fields:
+{"passage_id": "...", "dependent_company": "...", "supplier": "...", "supplier_text": "...", "dependency_type": "..."}
+
+Format example (fictional companies, not related to the passages):
+[
+  {"passage_id": "XYZ-P01", "dependent_company": "Acme Corp", "supplier": "Widget Foundry Ltd", "supplier_text": "Widget Foundry", "dependency_type": "manufacturing"},
+  {"passage_id": "XYZ-P02", "dependent_company": "Acme Corp", "supplier": null, "supplier_text": null, "dependency_type": "component"}
+]
+
+PASSAGES:
+
+[NVDA-P01]
+We utilize a fabless and contracting manufacturing strategy, whereby we employ and partner with key suppliers for all phases of the manufacturing process, including wafer fabrication, assembly, testing, and packaging.
+
+[NVDA-P02]
+We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.
+
+[NVDA-P03]
+We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.
+
+[NVDA-P04]
+We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.
+
+[NVDA-P05]
+While we may directly procure certain raw materials used in the production of our products, such as memory, substrates, and a variety of components, our suppliers are responsible for procurement of most raw materials used in the production of our products.
+
+[NVDA-P06]
+While currently our supply chain is mainly concentrated in Asia, we are expanding into the U.S. and Latin America.

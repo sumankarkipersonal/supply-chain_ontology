@@ -1,0 +1,147 @@
+setting,run,passage_id,dependent_company,supplier,supplier_id,supplier_text,dependency_type,gold_type,verdict,direction_ok,type_valid,span_exact,span_ci
+A,A_NVDA,NVDA-P01,NVIDIA Corporation,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_NVDA,NVDA-P02,NVIDIA Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,Taiwan Semiconductor Manufacturing Company Limited,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_NVDA,NVDA-P02,NVIDIA Corporation,"Samsung Electronics Co., Ltd.",Samsung,"Samsung Electronics Co., Ltd.",manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_NVDA,NVDA-P03,NVIDIA Corporation,SK Hynix Inc.,SKHynix,SK Hynix Inc.,component,component,TP,TRUE,TRUE,TRUE,TRUE
+A,A_NVDA,NVDA-P03,NVIDIA Corporation,"Micron Technology, Inc.",Micron,"Micron Technology, Inc.",component,component,TP,TRUE,TRUE,TRUE,TRUE
+A,A_NVDA,NVDA-P03,NVIDIA Corporation,"Samsung Electronics Co., Ltd.",Samsung,Samsung,component,component,TP,TRUE,TRUE,TRUE,TRUE
+A,A_NVDA,NVDA-P04,NVIDIA Corporation,"Hon Hai Precision Industry Co., Ltd.",HonHai,"Hon Hai Precision Industry Co., Ltd.",manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_NVDA,NVDA-P04,NVIDIA Corporation,Wistron Corporation,Wistron,Wistron Corporation,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_NVDA,NVDA-P04,NVIDIA Corporation,Fabrinet,Fabrinet,Fabrinet,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_NVDA,NVDA-P05,NVIDIA Corporation,,,,raw-material,,unnamed-ok,TRUE,TRUE,,
+A,A_NVDA,NVDA-P05,NVIDIA Corporation,,,,component,,unnamed-ok,TRUE,TRUE,,
+A,A_NVDA,NVDA-P06,NVIDIA Corporation,,,,geographic,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P01,Apple Inc.,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P01,Apple Inc.,,,,geographic,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P01,Apple Inc.,,,,single-source,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P01,Apple Inc.,,,,component,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P01,Apple Inc.,,,,service,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P03,Apple Inc.,,,,single-source,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P03,Apple Inc.,,,,component,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P03,Apple Inc.,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_AAPL,AAPL-P03,Apple Inc.,,,,geographic,,unnamed-ok,TRUE,TRUE,,
+A,A_BA,BA-P01,The Boeing Company,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_BA,BA-P01,The Boeing Company,,,,raw-material,,unnamed-ok,TRUE,TRUE,,
+A,A_INTC,INTC-P01,Intel Corporation,ASML Holding N.V.,ASML,ASML,single-source,single-source,TP,TRUE,TRUE,TRUE,TRUE
+A,A_INTC,INTC-P01,Intel Corporation,,,,raw-material,,unnamed-on-named-passage,TRUE,TRUE,,
+A,A_INTC,INTC-P01,Intel Corporation,,,,geographic,,unnamed-on-named-passage,TRUE,TRUE,,
+A,A_INTC,INTC-P01,Intel Corporation,,,,manufacturing,,unnamed-on-named-passage,TRUE,TRUE,,
+A,A_INTC,INTC-P02,Intel Corporation,,,,raw-material,,unnamed-ok,TRUE,TRUE,,
+A,A_INTC,INTC-P02,Intel Corporation,,,,service,,unnamed-ok,TRUE,TRUE,,
+A,A_INTC,INTC-P02,Intel Corporation,,,,component,,unnamed-ok,TRUE,TRUE,,
+A,A_INTC,INTC-P02,Intel Corporation,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_INTC,INTC-P03,Intel Corporation,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_INTC,INTC-P03,Intel Corporation,,,,component,,unnamed-ok,TRUE,TRUE,,
+A,A_INTC,INTC-P04,Intel Corporation,ASML Holding N.V.,ASML,ASML Holding N.V. (ASML),single-source,single-source,TP,TRUE,TRUE,TRUE,TRUE
+A,A_INTC,INTC-P04,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_INTC,INTC-P04,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,component,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_INTC,INTC-P04,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,single-source,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_INTC,INTC-P04,Intel Corporation,,,,geographic,,unnamed-on-named-passage,TRUE,TRUE,,
+A,A_INTC,INTC-P04,Intel Corporation,,,,service,,unnamed-on-named-passage,TRUE,TRUE,,
+A,A_INTC,INTC-P04,Intel Corporation,,,,raw-material,,unnamed-on-named-passage,TRUE,TRUE,,
+A,A_INTC,INTC-P05,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_INTC,INTC-P05,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,component,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_INTC,INTC-P06,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_INTC,INTC-P06,Intel Corporation,"Samsung Electronics Co., Ltd.",Samsung,Samsung,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_WMT,WMT-P01,Walmart Inc.,,,,merchandise,,unnamed-ok,TRUE,TRUE,,
+A,A_WMT,WMT-P02,Walmart Inc.,,,,service,,unnamed-ok,TRUE,TRUE,,
+A,A_WMT,WMT-P03,Walmart Inc.,Visa Inc.,Visa,Visa,service,service,TP,TRUE,TRUE,TRUE,TRUE
+A,A_WMT,WMT-P03,Walmart Inc.,Mastercard Incorporated,Mastercard,Mastercard,service,service,TP,TRUE,TRUE,TRUE,TRUE
+A,A_WMT,WMT-P03,Walmart Inc.,American Express Company,AmericanExpress,American Express,service,service,TP,TRUE,TRUE,TRUE,TRUE
+A,A_WMT,WMT-P03,Walmart Inc.,Discover Financial Services,Discover,Discover,service,service,TP,TRUE,TRUE,TRUE,TRUE
+A,A_WMT,WMT-P05,Walmart Inc.,,,,merchandise,,unnamed-ok,TRUE,TRUE,,
+A,A_WMT,WMT-P06,Walmart Inc.,,,,service,,unnamed-ok,TRUE,TRUE,,
+A,A_TSLA,TSLA-P01,"Tesla, Inc.",Panasonic Holdings Corporation,Panasonic,Panasonic,component,component,TP,TRUE,TRUE,TRUE,TRUE
+A,A_TSLA,TSLA-P01,"Tesla, Inc.",Contemporary Amperex Technology Co. Limited,CATL,Contemporary Amperex Technology Co. Limited (CATL),component,component,TP,TRUE,TRUE,TRUE,TRUE
+A,A_TSLA,TSLA-P02,"Tesla, Inc.",,,,component,,unnamed-ok,TRUE,TRUE,,
+A,A_TSLA,TSLA-P03,"Tesla, Inc.",,,,single-source,,unnamed-ok,TRUE,TRUE,,
+A,A_TSLA,TSLA-P03,"Tesla, Inc.",,,,component,,unnamed-ok,TRUE,TRUE,,
+A,A_TSLA,TSLA-P04,"Tesla, Inc.","Samsung Electronics Co., Ltd.",Samsung,Samsung,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_TSLA,TSLA-P05,"Tesla, Inc.",,,,service,,unnamed-ok,TRUE,TRUE,,
+A,A_TSLA,TSLA-P06,"Tesla, Inc.",,,,raw-material,,unnamed-ok,TRUE,TRUE,,
+A,A_AMD,AMD-P01,"Advanced Micro Devices, Inc.",Taiwan Semiconductor Manufacturing Company Limited,TSMC,Taiwan Semiconductor Manufacturing Company Limited (TSMC),manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P01,"Advanced Micro Devices, Inc.",GLOBALFOUNDRIES Inc.,GlobalFoundries,GLOBALFOUNDRIES Inc. (GF),manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P01,"Advanced Micro Devices, Inc.",United Microelectronics Corporation,UMC,United Microelectronics Corporation (UMC),manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P01,"Advanced Micro Devices, Inc.","Samsung Electronics Co., Ltd.",Samsung,"Samsung Electronics Co., Ltd.",manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P02,"Advanced Micro Devices, Inc.",,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_AMD,AMD-P03,"Advanced Micro Devices, Inc.",,,,geographic,,unnamed-on-named-passage,TRUE,TRUE,,
+A,A_AMD,AMD-P03,"Advanced Micro Devices, Inc.","Tongfu Microelectronics Co., Ltd.",Tongfu,"Tongfu Microelectronics Co., Ltd.",service,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P03,"Advanced Micro Devices, Inc.",Siliconware Precision Industries Ltd.,SPIL,Siliconware Precision Industries Ltd. (SPIL),service,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P03,"Advanced Micro Devices, Inc.",King Yuan Electronics Company,KYEC,King Yuan Electronics Company (KYEC),service,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P04,"Advanced Micro Devices, Inc.",,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_AMD,AMD-P05,"Advanced Micro Devices, Inc.",Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P05,"Advanced Micro Devices, Inc.",United Microelectronics Corporation,UMC,UMC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_AMD,AMD-P06,"Advanced Micro Devices, Inc.",,,,single-source,,unnamed-ok,TRUE,TRUE,,
+A,A_QCOM,QCOM-P01,Qualcomm Incorporated,Taiwan Semiconductor Manufacturing Company Limited,TSMC,Taiwan Semiconductor Manufacturing Company (TSMC),manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P01,Qualcomm Incorporated,"Samsung Electronics Co., Ltd.",Samsung,Samsung Electronics,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P01,Qualcomm Incorporated,GLOBALFOUNDRIES Inc.,GlobalFoundries,GlobalFoundries,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P02,Qualcomm Incorporated,"Micron Technology, Inc.",Micron,Micron Technology,component,component,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P02,Qualcomm Incorporated,"Samsung Electronics Co., Ltd.",Samsung,Samsung Electronics,component,component,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P03,Qualcomm Incorporated,"Amkor Technology, Inc.",Amkor,Amkor Technology,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P03,Qualcomm Incorporated,"Advanced Semiconductor Engineering, Inc.",ASE,Advanced Semiconductor Engineering,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P03,Qualcomm Incorporated,Siliconware Precision Industries Ltd.,SPIL,Siliconware Precision Industries,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P03,Qualcomm Incorporated,STATS ChipPAC Ltd.,STATSChipPAC,STATS ChipPAC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+A,A_QCOM,QCOM-P04,Qualcomm Incorporated,,,,geographic,,unnamed-ok,TRUE,TRUE,,
+A,A_QCOM,QCOM-P05,Qualcomm Incorporated,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+A,A_QCOM,QCOM-P06,Qualcomm Incorporated,,,,single-source,,unnamed-ok,TRUE,TRUE,,
+B,B_NVDA,NVDA-P01,NVIDIA Corporation,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+B,B_NVDA,NVDA-P02,NVIDIA Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,Taiwan Semiconductor Manufacturing Company Limited,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_NVDA,NVDA-P02,NVIDIA Corporation,"Samsung Electronics Co., Ltd.",Samsung,"Samsung Electronics Co., Ltd.",manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_NVDA,NVDA-P03,NVIDIA Corporation,SK Hynix Inc.,SKHynix,SK Hynix Inc.,component,component,TP,TRUE,TRUE,TRUE,TRUE
+B,B_NVDA,NVDA-P03,NVIDIA Corporation,"Micron Technology, Inc.",Micron,"Micron Technology, Inc.",component,component,TP,TRUE,TRUE,TRUE,TRUE
+B,B_NVDA,NVDA-P03,NVIDIA Corporation,"Samsung Electronics Co., Ltd.",Samsung,Samsung,component,component,TP,TRUE,TRUE,TRUE,TRUE
+B,B_NVDA,NVDA-P04,NVIDIA Corporation,"Hon Hai Precision Industry Co., Ltd.",HonHai,"Hon Hai Precision Industry Co., Ltd.",manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_NVDA,NVDA-P04,NVIDIA Corporation,Wistron Corporation,Wistron,Wistron Corporation,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_NVDA,NVDA-P04,NVIDIA Corporation,Fabrinet,Fabrinet,Fabrinet,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_NVDA,NVDA-P05,NVIDIA Corporation,,,,raw-material,,unnamed-ok,TRUE,TRUE,,
+B,B_NVDA,NVDA-P06,NVIDIA Corporation,,,,geographic,,unnamed-ok,TRUE,TRUE,,
+B,B_AAPL,AAPL-P01,Apple Inc.,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+B,B_AAPL,AAPL-P03,Apple Inc.,,,,single-source,,unnamed-ok,TRUE,TRUE,,
+B,B_BA,BA-P01,The Boeing Company,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+B,B_INTC,INTC-P01,Intel Corporation,ASML Holding N.V.,ASML,ASML,single-source,single-source,TP,TRUE,TRUE,TRUE,TRUE
+B,B_INTC,INTC-P02,Intel Corporation,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+B,B_INTC,INTC-P03,Intel Corporation,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+B,B_INTC,INTC-P04,Intel Corporation,ASML Holding N.V.,ASML,ASML Holding N.V.,single-source,single-source,TP,TRUE,TRUE,TRUE,TRUE
+B,B_INTC,INTC-P04,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,single-source,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_INTC,INTC-P05,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,component,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_INTC,INTC-P06,Intel Corporation,Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_INTC,INTC-P06,Intel Corporation,"Samsung Electronics Co., Ltd.",Samsung,Samsung,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_WMT,WMT-P01,Walmart Inc.,,,,merchandise,,unnamed-ok,TRUE,TRUE,,
+B,B_WMT,WMT-P02,Walmart Inc.,,,,service,,unnamed-ok,TRUE,TRUE,,
+B,B_WMT,WMT-P03,Walmart Inc.,Visa Inc.,Visa,Visa,service,service,TP,TRUE,TRUE,TRUE,TRUE
+B,B_WMT,WMT-P03,Walmart Inc.,Mastercard Incorporated,Mastercard,Mastercard,service,service,TP,TRUE,TRUE,TRUE,TRUE
+B,B_WMT,WMT-P03,Walmart Inc.,American Express Company,AmericanExpress,American Express,service,service,TP,TRUE,TRUE,TRUE,TRUE
+B,B_WMT,WMT-P03,Walmart Inc.,Discover Financial Services,Discover,Discover,service,service,TP,TRUE,TRUE,TRUE,TRUE
+B,B_WMT,WMT-P05,Walmart Inc.,,,,merchandise,,unnamed-ok,TRUE,TRUE,,
+B,B_WMT,WMT-P06,Walmart Inc.,,,,service,,unnamed-ok,TRUE,TRUE,,
+B,B_TSLA,TSLA-P01,"Tesla, Inc.",Panasonic Holdings Corporation,Panasonic,Panasonic,component,component,TP,TRUE,TRUE,TRUE,TRUE
+B,B_TSLA,TSLA-P01,"Tesla, Inc.",Contemporary Amperex Technology Co. Limited,CATL,Contemporary Amperex Technology Co. Limited,component,component,TP,TRUE,TRUE,TRUE,TRUE
+B,B_TSLA,TSLA-P02,"Tesla, Inc.",,,,component,,unnamed-ok,TRUE,TRUE,,
+B,B_TSLA,TSLA-P03,"Tesla, Inc.",,,,single-source,,unnamed-ok,TRUE,TRUE,,
+B,B_TSLA,TSLA-P04,"Tesla, Inc.","Samsung Electronics Co., Ltd.",Samsung,Samsung,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_TSLA,TSLA-P05,"Tesla, Inc.",,,,service,,unnamed-ok,TRUE,TRUE,,
+B,B_TSLA,TSLA-P06,"Tesla, Inc.",,,,raw-material,,unnamed-ok,TRUE,TRUE,,
+B,B_AMD,AMD-P01,"Advanced Micro Devices, Inc.",Taiwan Semiconductor Manufacturing Company Limited,TSMC,Taiwan Semiconductor Manufacturing Company Limited,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P01,"Advanced Micro Devices, Inc.",GLOBALFOUNDRIES Inc.,GlobalFoundries,GLOBALFOUNDRIES Inc.,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P01,"Advanced Micro Devices, Inc.",United Microelectronics Corporation,UMC,United Microelectronics Corporation,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P01,"Advanced Micro Devices, Inc.","Samsung Electronics Co., Ltd.",Samsung,"Samsung Electronics Co., Ltd.",manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P02,"Advanced Micro Devices, Inc.",,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+B,B_AMD,AMD-P03,"Advanced Micro Devices, Inc.","Tongfu Microelectronics Co., Ltd.",Tongfu,"Tongfu Microelectronics Co., Ltd.",manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P03,"Advanced Micro Devices, Inc.",Siliconware Precision Industries Ltd.,SPIL,Siliconware Precision Industries Ltd.,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P03,"Advanced Micro Devices, Inc.",King Yuan Electronics Company,KYEC,King Yuan Electronics Company,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P04,"Advanced Micro Devices, Inc.",,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+B,B_AMD,AMD-P05,"Advanced Micro Devices, Inc.",Taiwan Semiconductor Manufacturing Company Limited,TSMC,TSMC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P05,"Advanced Micro Devices, Inc.",United Microelectronics Corporation,UMC,UMC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_AMD,AMD-P06,"Advanced Micro Devices, Inc.",,,,single-source,,unnamed-ok,TRUE,TRUE,,
+B,B_QCOM,QCOM-P01,Qualcomm Incorporated,Taiwan Semiconductor Manufacturing Company Limited,TSMC,Taiwan Semiconductor Manufacturing Company,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P01,Qualcomm Incorporated,"Samsung Electronics Co., Ltd.",Samsung,Samsung Electronics,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P01,Qualcomm Incorporated,GLOBALFOUNDRIES Inc.,GlobalFoundries,GlobalFoundries,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P02,Qualcomm Incorporated,"Micron Technology, Inc.",Micron,Micron Technology,component,component,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P02,Qualcomm Incorporated,"Samsung Electronics Co., Ltd.",Samsung,Samsung Electronics,component,component,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P03,Qualcomm Incorporated,"Amkor Technology, Inc.",Amkor,Amkor Technology,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P03,Qualcomm Incorporated,"Advanced Semiconductor Engineering, Inc.",ASE,Advanced Semiconductor Engineering,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P03,Qualcomm Incorporated,Siliconware Precision Industries Ltd.,SPIL,Siliconware Precision Industries,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P03,Qualcomm Incorporated,STATS ChipPAC Ltd.,STATSChipPAC,STATS ChipPAC,manufacturing,manufacturing,TP,TRUE,TRUE,TRUE,TRUE
+B,B_QCOM,QCOM-P04,Qualcomm Incorporated,,,,geographic,,unnamed-ok,TRUE,TRUE,,
+B,B_QCOM,QCOM-P05,Qualcomm Incorporated,,,,manufacturing,,unnamed-ok,TRUE,TRUE,,
+B,B_QCOM,QCOM-P06,Qualcomm Incorporated,,,,single-source,,unnamed-ok,TRUE,TRUE,,

@@ -1,0 +1,514 @@
+@prefix sc: <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#> .
+@prefix c: <http://www.co-ode.org/ontologies/ont.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sc:Run_A_gemini4hydrogen a c:ExtractionRun ; sc:modelName "gemini-4-hydrogen"^^xsd:string ; sc:promptVariant "baseline"^^xsd:string .
+sc:LLM_A_NVDA_P01_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P01 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_NVDA_P02_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P02 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "Taiwan Semiconductor Manufacturing Company Limited"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_NVDA_P02_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P02 ;
+    sc:relationObject sc:Samsung ;
+    sc:objectMention "Samsung Electronics Co., Ltd."^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_NVDA_P03_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P03 ;
+    sc:relationObject sc:SKHynix ;
+    sc:objectMention "SK Hynix Inc."^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_NVDA_P03_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P03 ;
+    sc:relationObject sc:Micron ;
+    sc:objectMention "Micron Technology, Inc."^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_NVDA_P03_3 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P03 ;
+    sc:relationObject sc:Samsung ;
+    sc:objectMention "Samsung"^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_NVDA_P04_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P04 ;
+    sc:relationObject sc:HonHai ;
+    sc:objectMention "Hon Hai Precision Industry Co., Ltd."^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_NVDA_P04_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P04 ;
+    sc:relationObject sc:Wistron ;
+    sc:objectMention "Wistron Corporation"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_NVDA_P04_3 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P04 ;
+    sc:relationObject sc:Fabrinet ;
+    sc:objectMention "Fabrinet"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_NVDA_P05_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P05 ;
+    sc:hasDependencyType c:RawMaterial .
+sc:LLM_A_NVDA_P05_2 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P05 ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_NVDA_P06_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:NVIDIA ;
+    sc:supportedBy sc:Passage_NVDA_P06 ;
+    sc:hasDependencyType c:Geographic .
+sc:LLM_A_AAPL_P01_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P01 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AAPL_P01_2 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P01 ;
+    sc:hasDependencyType c:Geographic .
+sc:LLM_A_AAPL_P01_3 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P01 ;
+    sc:hasDependencyType c:SingleSource .
+sc:LLM_A_AAPL_P01_4 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P01 ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_AAPL_P01_5 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P01 ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_AAPL_P03_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P03 ;
+    sc:hasDependencyType c:SingleSource .
+sc:LLM_A_AAPL_P03_2 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P03 ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_AAPL_P03_3 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P03 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AAPL_P03_4 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Apple ;
+    sc:supportedBy sc:Passage_AAPL_P03 ;
+    sc:hasDependencyType c:Geographic .
+sc:LLM_A_BA_P01_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Boeing ;
+    sc:supportedBy sc:Passage_BA_P01 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_BA_P01_2 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Boeing ;
+    sc:supportedBy sc:Passage_BA_P01 ;
+    sc:hasDependencyType c:RawMaterial .
+sc:LLM_A_INTC_P01_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P01 ;
+    sc:relationObject sc:ASML ;
+    sc:objectMention "ASML"^^xsd:string ;
+    sc:hasDependencyType c:SingleSource .
+sc:LLM_A_INTC_P01_2 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P01 ;
+    sc:hasDependencyType c:RawMaterial .
+sc:LLM_A_INTC_P01_3 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P01 ;
+    sc:hasDependencyType c:Geographic .
+sc:LLM_A_INTC_P01_4 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P01 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_INTC_P02_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P02 ;
+    sc:hasDependencyType c:RawMaterial .
+sc:LLM_A_INTC_P02_2 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P02 ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_INTC_P02_3 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P02 ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_INTC_P02_4 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P02 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_INTC_P03_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P03 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_INTC_P03_2 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P03 ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_INTC_P04_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P04 ;
+    sc:relationObject sc:ASML ;
+    sc:objectMention "ASML Holding N.V. (ASML)"^^xsd:string ;
+    sc:hasDependencyType c:SingleSource .
+sc:LLM_A_INTC_P04_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P04 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "TSMC"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_INTC_P04_3 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P04 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "TSMC"^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_INTC_P04_4 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P04 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "TSMC"^^xsd:string ;
+    sc:hasDependencyType c:SingleSource .
+sc:LLM_A_INTC_P04_5 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P04 ;
+    sc:hasDependencyType c:Geographic .
+sc:LLM_A_INTC_P04_6 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P04 ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_INTC_P04_7 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P04 ;
+    sc:hasDependencyType c:RawMaterial .
+sc:LLM_A_INTC_P05_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P05 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "TSMC"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_INTC_P05_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P05 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "TSMC"^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_INTC_P06_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P06 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "TSMC"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_INTC_P06_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Intel ;
+    sc:supportedBy sc:Passage_INTC_P06 ;
+    sc:relationObject sc:Samsung ;
+    sc:objectMention "Samsung"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_WMT_P01_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Walmart ;
+    sc:supportedBy sc:Passage_WMT_P01 ;
+    sc:hasDependencyType c:Merchandise .
+sc:LLM_A_WMT_P02_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Walmart ;
+    sc:supportedBy sc:Passage_WMT_P02 ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_WMT_P03_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Walmart ;
+    sc:supportedBy sc:Passage_WMT_P03 ;
+    sc:relationObject sc:Visa ;
+    sc:objectMention "Visa"^^xsd:string ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_WMT_P03_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Walmart ;
+    sc:supportedBy sc:Passage_WMT_P03 ;
+    sc:relationObject sc:Mastercard ;
+    sc:objectMention "Mastercard"^^xsd:string ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_WMT_P03_3 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Walmart ;
+    sc:supportedBy sc:Passage_WMT_P03 ;
+    sc:relationObject sc:AmericanExpress ;
+    sc:objectMention "American Express"^^xsd:string ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_WMT_P03_4 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Walmart ;
+    sc:supportedBy sc:Passage_WMT_P03 ;
+    sc:relationObject sc:Discover ;
+    sc:objectMention "Discover"^^xsd:string ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_WMT_P05_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Walmart ;
+    sc:supportedBy sc:Passage_WMT_P05 ;
+    sc:hasDependencyType c:Merchandise .
+sc:LLM_A_WMT_P06_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Walmart ;
+    sc:supportedBy sc:Passage_WMT_P06 ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_TSLA_P01_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Tesla ;
+    sc:supportedBy sc:Passage_TSLA_P01 ;
+    sc:relationObject sc:Panasonic ;
+    sc:objectMention "Panasonic"^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_TSLA_P01_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Tesla ;
+    sc:supportedBy sc:Passage_TSLA_P01 ;
+    sc:relationObject sc:CATL ;
+    sc:objectMention "Contemporary Amperex Technology Co. Limited (CATL)"^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_TSLA_P02_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Tesla ;
+    sc:supportedBy sc:Passage_TSLA_P02 ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_TSLA_P03_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Tesla ;
+    sc:supportedBy sc:Passage_TSLA_P03 ;
+    sc:hasDependencyType c:SingleSource .
+sc:LLM_A_TSLA_P03_2 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Tesla ;
+    sc:supportedBy sc:Passage_TSLA_P03 ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_TSLA_P04_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Tesla ;
+    sc:supportedBy sc:Passage_TSLA_P04 ;
+    sc:relationObject sc:Samsung ;
+    sc:objectMention "Samsung"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_TSLA_P05_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Tesla ;
+    sc:supportedBy sc:Passage_TSLA_P05 ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_TSLA_P06_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Tesla ;
+    sc:supportedBy sc:Passage_TSLA_P06 ;
+    sc:hasDependencyType c:RawMaterial .
+sc:LLM_A_AMD_P01_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P01 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "Taiwan Semiconductor Manufacturing Company Limited (TSMC)"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AMD_P01_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P01 ;
+    sc:relationObject sc:GlobalFoundries ;
+    sc:objectMention "GLOBALFOUNDRIES Inc. (GF)"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AMD_P01_3 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P01 ;
+    sc:relationObject sc:UMC ;
+    sc:objectMention "United Microelectronics Corporation (UMC)"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AMD_P01_4 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P01 ;
+    sc:relationObject sc:Samsung ;
+    sc:objectMention "Samsung Electronics Co., Ltd."^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AMD_P02_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P02 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AMD_P03_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P03 ;
+    sc:hasDependencyType c:Geographic .
+sc:LLM_A_AMD_P03_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P03 ;
+    sc:relationObject sc:Tongfu ;
+    sc:objectMention "Tongfu Microelectronics Co., Ltd."^^xsd:string ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_AMD_P03_3 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P03 ;
+    sc:relationObject sc:SPIL ;
+    sc:objectMention "Siliconware Precision Industries Ltd. (SPIL)"^^xsd:string ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_AMD_P03_4 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P03 ;
+    sc:relationObject sc:KYEC ;
+    sc:objectMention "King Yuan Electronics Company (KYEC)"^^xsd:string ;
+    sc:hasDependencyType c:Service .
+sc:LLM_A_AMD_P04_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P04 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AMD_P05_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P05 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "TSMC"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AMD_P05_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P05 ;
+    sc:relationObject sc:UMC ;
+    sc:objectMention "UMC"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_AMD_P06_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:AMD ;
+    sc:supportedBy sc:Passage_AMD_P06 ;
+    sc:hasDependencyType c:SingleSource .
+sc:LLM_A_QCOM_P01_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P01 ;
+    sc:relationObject sc:TSMC ;
+    sc:objectMention "Taiwan Semiconductor Manufacturing Company (TSMC)"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_QCOM_P01_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P01 ;
+    sc:relationObject sc:Samsung ;
+    sc:objectMention "Samsung Electronics"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_QCOM_P01_3 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P01 ;
+    sc:relationObject sc:GlobalFoundries ;
+    sc:objectMention "GlobalFoundries"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_QCOM_P02_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P02 ;
+    sc:relationObject sc:Micron ;
+    sc:objectMention "Micron Technology"^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_QCOM_P02_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P02 ;
+    sc:relationObject sc:Samsung ;
+    sc:objectMention "Samsung Electronics"^^xsd:string ;
+    sc:hasDependencyType c:Component .
+sc:LLM_A_QCOM_P03_1 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P03 ;
+    sc:relationObject sc:Amkor ;
+    sc:objectMention "Amkor Technology"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_QCOM_P03_2 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P03 ;
+    sc:relationObject sc:ASE ;
+    sc:objectMention "Advanced Semiconductor Engineering"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_QCOM_P03_3 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P03 ;
+    sc:relationObject sc:SPIL ;
+    sc:objectMention "Siliconware Precision Industries"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_QCOM_P03_4 a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P03 ;
+    sc:relationObject sc:STATSChipPAC ;
+    sc:objectMention "STATS ChipPAC"^^xsd:string ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_QCOM_P04_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P04 ;
+    sc:hasDependencyType c:Geographic .
+sc:LLM_A_QCOM_P05_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P05 ;
+    sc:hasDependencyType c:Manufacturing .
+sc:LLM_A_QCOM_P06_1 a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_A_gemini4hydrogen ;
+    sc:relationSubject sc:Qualcomm ;
+    sc:supportedBy sc:Passage_QCOM_P06 ;
+    sc:hasDependencyType c:SingleSource .

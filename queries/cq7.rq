@@ -1,0 +1,18 @@
+CQ7*	Which companies share a common supplier, so a single event hits several holdings at once?
+
+SELECT ?supplier (COUNT(DISTINCT ?c) AS ?dependents)
+WHERE { ?r :relationSubject ?c ; :relationObject ?supplier . }
+GROUP BY ?supplier
+HAVING (COUNT(DISTINCT ?c) > 1)
+ORDER BY DESC(?dependents)
+
+
+SELECT DISTINCT ?company1 ?company2 ?supplier
+WHERE {
+  ?r1 :relationSubject ?company1 ; :relationObject ?supplier .
+  ?r2 :relationSubject ?company2 ; :relationObject ?supplier .
+  FILTER (STR(?company1) < STR(?company2))
+}
+ORDER BY ?supplier
+
+

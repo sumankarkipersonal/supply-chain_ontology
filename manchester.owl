@@ -1,0 +1,894 @@
+Prefix: : <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#>
+Prefix: owl: <http://www.w3.org/2002/07/owl#>
+Prefix: rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+Prefix: xml: <http://www.w3.org/XML/1998/namespace>
+Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
+Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+Prefix: dcterms: <http://purl.org/dc/terms/>
+
+
+
+Ontology: <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain>
+
+Import: <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-wikidata>
+Import: <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain-gold>
+
+Annotations: 
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/>,
+    owl:versionInfo "0.1",
+    rdfs:label "SupplyChainOntology
+"
+
+AnnotationProperty: owl:versionInfo
+
+    
+AnnotationProperty: rdfs:label
+
+    
+AnnotationProperty: dcterms:license
+
+    
+AnnotationProperty: rdfs:comment
+
+    
+Datatype: rdf:PlainLiteral
+
+    
+Datatype: xsd:anyURI
+
+    
+Datatype: xsd:string
+
+    
+Datatype: xsd:dateTime
+
+    
+Datatype: xsd:integer
+
+    
+ObjectProperty: relationSubject
+
+    Annotations: 
+        rdfs:comment "A relation has one dependent company"
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    InverseOf: 
+        hasSupplyRelation
+    
+    
+ObjectProperty: hasPosition
+
+    Annotations: 
+        rdfs:comment "A position belongs to one portfolio"
+    
+    Characteristics: 
+        InverseFunctional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Portfolio>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Position>
+    
+    
+ObjectProperty: exposedToSupplier
+
+    Annotations: 
+        rdfs:comment "A portfolio holds a company that depends, at any tier, on X"
+    
+    SubPropertyChain: 
+        hasPosition o heldIn o indirectlyDependsOn
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Portfolio>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    
+ObjectProperty: partOfFiling
+
+    Annotations: 
+        rdfs:comment "A passage comes from one filing"
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Filing>
+    
+    
+ObjectProperty: indirectlyDependsOn
+
+    Annotations: 
+        rdfs:comment "f A depends on B and B on C, A indirectly depends on C"
+    
+    Characteristics: 
+        Transitive
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    
+ObjectProperty: supplies
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    InverseOf: 
+        dependsOn
+    
+    
+ObjectProperty: relationObject
+
+    Annotations: 
+        rdfs:comment "A relation names at most one supplier, so multi-supplier passages become several relations"
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    
+ObjectProperty: isAffectedBy
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Event>
+    
+    InverseOf: 
+        affects
+    
+    
+ObjectProperty: dependsOn
+
+    Annotations: 
+        rdfs:comment "A company has a supply relation whose supplier is X, so it depends on X"
+    
+    SubPropertyOf: 
+        indirectlyDependsOn
+    
+    SubPropertyChain: 
+        hasSupplyRelation o relationObject
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    InverseOf: 
+        supplies
+    
+    
+ObjectProperty: filedBy
+
+    Annotations: 
+        rdfs:comment "A filing has one filer"
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Filing>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    
+ObjectProperty: supports
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    InverseOf: 
+        supportedBy
+    
+    
+ObjectProperty: supportedBy
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    InverseOf: 
+        supports
+    
+    
+ObjectProperty: affects
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Event>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    InverseOf: 
+        isAffectedBy
+    
+    
+ObjectProperty: producedBy
+
+    Annotations: 
+        rdfs:comment "A relation comes from one run"
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#LLMExtractedSupplyRelation>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#ExtractionRun>
+    
+    
+ObjectProperty: exposedToEvent
+
+    Annotations: 
+        rdfs:comment "A portfolio holds a company whose supplier, at any tier, is hit",
+        rdfs:comment "A portfolio holds a company that an event hits directly"
+    
+    SubPropertyChain: 
+        hasPosition o heldIn o isAffectedBy
+    
+    SubPropertyChain: 
+        hasPosition o heldIn o indirectlyDependsOn o isAffectedBy
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Portfolio>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Event>
+    
+    
+ObjectProperty: hasSupplyRelation
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    InverseOf: 
+        relationSubject
+    
+    
+ObjectProperty: hasDependencyType
+
+    Annotations: 
+        rdfs:comment "One type per relation"
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+    
+    
+ObjectProperty: heldIn
+
+    Annotations: 
+        rdfs:comment "A position is in one company"
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Position>
+    
+    Range: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    
+DataProperty: passageText
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: subsection
+
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: promptVariant
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#ExtractionRun>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: textStatus
+
+    Annotations: 
+        rdfs:comment "How the passage text was checked against the filing, for example verified-exact."
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: ticker
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: objectMention
+
+    Annotations: 
+        rdfs:comment "Exact surface form of the supplier in the passage. SHACL checks that it occurs in the evidence text."
+    
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: filingDate
+
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Filing>
+    
+    Range: 
+        xsd:dateTime
+    
+    
+DataProperty: modelName
+
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#ExtractionRun>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: sourceURL
+
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Filing>
+    
+    Range: 
+        xsd:anyURI
+    
+    
+DataProperty: trickType
+
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: section
+
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: formType
+
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Filing>
+    
+    Range: 
+        xsd:string
+    
+    
+DataProperty: fiscalYear
+
+    Characteristics: 
+        Functional
+    
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Filing>
+    
+    Range: 
+        xsd:integer
+    
+    
+DataProperty: legalName
+
+    Domain: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Range: 
+        xsd:string
+    
+    
+Class: owl:Thing
+
+    
+Class: Supplier
+
+    Annotations: 
+        rdfs:label "supplier"
+    
+    EquivalentTo: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+         and (supplies some <http://www.co-ode.org/ontologies/ont.owl#Company>)
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#TradeRestrictionEvent>
+
+    Annotations: 
+        rdfs:comment "Export control, tariff or sanction.",
+        rdfs:label "trade restriction event"
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#Event>
+    
+    
+Class: SingleSourceRelation
+
+    Annotations: 
+        rdfs:label "single source relation"
+    
+    EquivalentTo: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+         and (hasDependencyType value <http://www.co-ode.org/ontologies/ont.owl#SingleSource>)
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#SupplyDisruptionEvent>
+
+    Annotations: 
+        rdfs:comment "Factory outage, shortage or logistics failure.",
+        rdfs:label "supply disruption event"
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#Event>
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#ExtractionRun>
+
+    Annotations: 
+        rdfs:comment "One execution of a language-model configuration that produced relations.",
+        rdfs:label "extraction run"
+    
+    SubClassOf: 
+        owl:Thing
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#Passage>
+
+    Annotations: 
+        rdfs:comment "An exact text excerpt from a filing that is evidence for zero or more supply relations.",
+        rdfs:label "passage"
+    
+    SubClassOf: 
+        owl:Thing,
+        partOfFiling exactly 1 <http://www.co-ode.org/ontologies/ont.owl#Filing>
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#Portfolio>
+
+    Annotations: 
+        rdfs:label "portfolio",
+        rdfs:comment "A collection of positions held by an investor. Used only to infer exposure;"
+    
+    SubClassOf: 
+        owl:Thing
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#Event>
+
+    Annotations: 
+        rdfs:label "event",
+        rdfs:comment "An occurrence that can affect a company, such as a disruption or restriction."
+    
+    SubClassOf: 
+        owl:Thing
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#Filing>
+
+    Annotations: 
+        rdfs:comment "A specific SEC filing (here a 10-K) that is the source of evidence passages.",
+        rdfs:label "filing"
+    
+    SubClassOf: 
+        owl:Thing
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#Company>
+
+    Annotations: 
+        rdfs:label "company",
+        rdfs:comment "A legal entity that files a 10-K, supplies another company, or has shares held in a portfolio. Supplier and issuer are roles, not separate classes."
+    
+    SubClassOf: 
+        owl:Thing
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#LLMExtractedSupplyRelation>
+
+    Annotations: 
+        rdfs:label "llm-extracted supply relation",
+        rdfs:comment "A relation produced by a language model run, validated before it is trusted."
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>,
+        producedBy some <http://www.co-ode.org/ontologies/ont.owl#ExtractionRun>
+    
+    DisjointWith: 
+        <http://www.co-ode.org/ontologies/ont.owl#GoldSupplyRelation>
+    
+    
+Class: ExposedPortfolio
+
+    Annotations: 
+        rdfs:label "exposed portfolio"
+    
+    EquivalentTo: 
+        <http://www.co-ode.org/ontologies/ont.owl#Portfolio>
+         and (exposedToEvent some <http://www.co-ode.org/ontologies/ont.owl#Event>)
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#Portfolio>
+    
+    
+Class: NamedSupplyRelation
+
+    Annotations: 
+        rdfs:label "named supply relation"
+    
+    EquivalentTo: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+         and (relationObject some <http://www.co-ode.org/ontologies/ont.owl#Company>)
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+    
+    DisjointWith: 
+        <http://www.co-ode.org/ontologies/ont.owl#UnNamedSupplyRelation>
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+
+    Annotations: 
+        rdfs:label "supply relation",
+        rdfs:comment "a company depends on another company, supported by a passage. Reified so it can carry evidence, type and provenance."
+    
+    SubClassOf: 
+        owl:Thing,
+        relationSubject exactly 1 <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#UnNamedSupplyRelation>
+
+    Annotations: 
+        rdfs:comment "Evidence that a company depends on suppliers without naming any. It must not have a supplier.",
+        rdfs:label "unnamed supply relation"
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>,
+        relationObject max 0 owl:Thing
+    
+    DisjointWith: 
+        NamedSupplyRelation
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#GoldSupplyRelation>
+
+    Annotations: 
+        rdfs:comment "A relation from the hand-labelled gold standard.",
+        rdfs:label "gold supply relation"
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>,
+        supportedBy some <http://www.co-ode.org/ontologies/ont.owl#Passage>
+    
+    DisjointWith: 
+        <http://www.co-ode.org/ontologies/ont.owl#LLMExtractedSupplyRelation>
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#Position>
+
+    Annotations: 
+        rdfs:label "position",
+        rdfs:comment "A holding in the shares of one company within a portfolio."
+    
+    SubClassOf: 
+        owl:Thing
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#NaturalHazardEvent>
+
+    Annotations: 
+        rdfs:label "natural hazard event",
+        rdfs:comment "Earthquake, flood or similar hazard."
+    
+    SubClassOf: 
+        <http://www.co-ode.org/ontologies/ont.owl#Event>
+    
+    
+Class: <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+
+    Annotations: 
+        rdfs:label "dependency type",
+        rdfs:comment "Closed controlled vocabulary for the kind of dependency."
+    
+    EquivalentTo: 
+        {<http://www.co-ode.org/ontologies/ont.owl#Component> , <http://www.co-ode.org/ontologies/ont.owl#Geographic> , <http://www.co-ode.org/ontologies/ont.owl#Manufacturing> , <http://www.co-ode.org/ontologies/ont.owl#Merchandise> , <http://www.co-ode.org/ontologies/ont.owl#RawMaterial> , <http://www.co-ode.org/ontologies/ont.owl#Service> , <http://www.co-ode.org/ontologies/ont.owl#SingleSource>}
+    
+    SubClassOf: 
+        owl:Thing
+    
+    
+Individual: <http://www.co-ode.org/ontologies/ont.owl#Geographic>
+
+    Annotations: 
+        rdfs:label "geographic
+"
+    
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+    
+    
+Individual: <http://www.co-ode.org/ontologies/ont.owl#Service>
+
+    Annotations: 
+        rdfs:label "service
+"
+    
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+    
+    
+Individual: TSMC
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Facts:  
+     legalName  "Taiwan Semiconductor Manufacturing Company"^^xsd:string
+    
+    
+Individual: Event_EUV_Restriction
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#TradeRestrictionEvent>
+    
+    Facts:  
+     affects  ASML
+    
+    
+Individual: Portfolio_Demo
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Portfolio>
+    
+    Facts:  
+     hasPosition  Pos_QCOM,
+     hasPosition  Pos_NVDA,
+     hasPosition  Pos_INTC
+    
+    
+Individual: Pos_QCOM
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Position>
+    
+    Facts:  
+     heldIn  Qualcomm
+    
+    
+Individual: <http://www.co-ode.org/ontologies/ont.owl#Manufacturing>
+
+    Annotations: 
+        rdfs:label "manufacturing
+"
+    
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+    
+    
+Individual: NVIDIA
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Facts:  
+     legalName  "NVIDIA Corporation
+"^^xsd:string
+    
+    
+Individual: <http://www.co-ode.org/ontologies/ont.owl#Merchandise>
+
+    Annotations: 
+        rdfs:label "merchandise
+"
+    
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+    
+    
+Individual: <http://www.co-ode.org/ontologies/ont.owl#SingleSource>
+
+    Annotations: 
+        rdfs:label "single-source
+"
+    
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+    
+    
+Individual: ASML
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Facts:  
+     legalName  "ASML Holding N.V."^^xsd:string
+    
+    
+Individual: Pos_INTC
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Position>
+    
+    Facts:  
+     heldIn  Intel
+    
+    
+Individual: <http://www.co-ode.org/ontologies/ont.owl#RawMaterial>
+
+    Annotations: 
+        rdfs:label "raw-material
+"
+    
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+    
+    
+Individual: Apple
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Facts:  
+     legalName  "Apple Inc."^^xsd:string
+    
+    
+Individual: Event_TSMC_Outage
+
+    Annotations: 
+        rdfs:comment "Hypothetical Foundry Outage
+"
+    
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#SupplyDisruptionEvent>
+    
+    Facts:  
+     affects  TSMC
+    
+    
+Individual: Pos_NVDA
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Position>
+    
+    Facts:  
+     heldIn  NVIDIA
+    
+    
+Individual: Qualcomm
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Facts:  
+     legalName  "Qualcomm Incorporated"^^xsd:string
+    
+    
+Individual: Intel
+
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#Company>
+    
+    Facts:  
+     legalName  "Intel Corporation"^^xsd:string
+    
+    
+Individual: <http://www.co-ode.org/ontologies/ont.owl#Component>
+
+    Annotations: 
+        rdfs:label "component
+"
+    
+    Types: 
+        <http://www.co-ode.org/ontologies/ont.owl#DependencyType>
+    
+    
+DisjointClasses: 
+    <http://www.co-ode.org/ontologies/ont.owl#Company>,<http://www.co-ode.org/ontologies/ont.owl#DependencyType>,<http://www.co-ode.org/ontologies/ont.owl#Event>,<http://www.co-ode.org/ontologies/ont.owl#ExtractionRun>,<http://www.co-ode.org/ontologies/ont.owl#Filing>,<http://www.co-ode.org/ontologies/ont.owl#Passage>,<http://www.co-ode.org/ontologies/ont.owl#Portfolio>,<http://www.co-ode.org/ontologies/ont.owl#Position>,<http://www.co-ode.org/ontologies/ont.owl#SupplyRelation>
+
+DisjointClasses: 
+    <http://www.co-ode.org/ontologies/ont.owl#NaturalHazardEvent>,<http://www.co-ode.org/ontologies/ont.owl#SupplyDisruptionEvent>,<http://www.co-ode.org/ontologies/ont.owl#TradeRestrictionEvent>
+
+DifferentIndividuals: 
+    <http://www.co-ode.org/ontologies/ont.owl#Component>,<http://www.co-ode.org/ontologies/ont.owl#Geographic>,<http://www.co-ode.org/ontologies/ont.owl#Manufacturing>,<http://www.co-ode.org/ontologies/ont.owl#Merchandise>,<http://www.co-ode.org/ontologies/ont.owl#RawMaterial>,<http://www.co-ode.org/ontologies/ont.owl#Service>,<http://www.co-ode.org/ontologies/ont.owl#SingleSource>
+

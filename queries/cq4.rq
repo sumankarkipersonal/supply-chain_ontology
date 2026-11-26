@@ -1,0 +1,3 @@
+CQ4	Which companies are indirectly dependent on supplier Z through an intermediate supplier (second-tier)?
+
+Company and (indirectlyDependsOn value ASML)

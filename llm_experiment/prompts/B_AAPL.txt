@@ -1,0 +1,38 @@
+You will read passages from the annual 10-K report filed by Apple Inc.
+
+Task: list the supplier dependencies described in the passages, following the rules below.
+The rules come from a supply-chain ontology and are checked automatically.
+
+RULES
+1. Only extract suppliers that are companies explicitly named in the passage text. Never add a company from your own knowledge.
+2. "supplier_text" must be copied exactly, character for character, from the passage.
+3. "dependent_company" is always the company that filed this report: Apple Inc. Never reverse the direction.
+4. A supplier must be a company (a legal entity). Products, materials, countries, regions and generic groups such as "third-party manufacturers" are not suppliers.
+5. A company cannot depend on itself.
+6. If a passage describes dependence on suppliers but names no company, output exactly one item for that passage with "supplier" and "supplier_text" set to null.
+7. Output one item per named supplier. If a sentence names three suppliers, output three items.
+8. "dependency_type" must be exactly one of: manufacturing, component, single-source, geographic, service, merchandise, raw-material.
+   - manufacturing: makes, assembles, tests or packages products
+   - component: provides parts or inputs built into products (for example memory or battery cells)
+   - single-source: the passage says sole, single or only source of supply
+   - geographic: dependence on a location or region
+   - service: provides services (for example payments, IT, logistics, recycling)
+   - merchandise: goods bought for resale
+   - raw-material: basic materials such as metals or minerals
+
+Answer ONLY with a JSON array, no other text. Each item must have exactly these fields:
+{"passage_id": "...", "dependent_company": "...", "supplier": "...", "supplier_text": "...", "dependency_type": "..."}
+
+Format example (fictional companies, not related to the passages):
+[
+  {"passage_id": "XYZ-P01", "dependent_company": "Acme Corp", "supplier": "Widget Foundry Ltd", "supplier_text": "Widget Foundry", "dependency_type": "manufacturing"},
+  {"passage_id": "XYZ-P02", "dependent_company": "Acme Corp", "supplier": null, "supplier_text": null, "dependency_type": "component"}
+]
+
+PASSAGES:
+
+[AAPL-P01]
+A significant majority of the Company’s manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, in addition to sourcing from partners and facilities in the U.S. The Company relies on single-source partners in the U.S., Asia and Europe to supply and manufacture many components, and on partners primarily located in Asia for final assembly of substantially all of the Company’s hardware products. The Company has also outsourced much of its transportation and logistics management. While these arrangements can lower operating costs, they also reduce the Company’s direct control over production and distribution. Such diminished control has from time to time had, and may in the future have, an adverse effect on the cost, quality or quantity of products manufactured or services provided, or the Company’s flexibility to respond to changing conditions.
+
+[AAPL-P03]
+Apple relies on single-source partners in the U.S., Asia and Europe to supply and manufacture components.

@@ -1,0 +1,11 @@
+CQ1	Which suppliers does company X depend on, and what type of dependency is each (manufacturing, component, single-source, geographic)?
+PREFIX : <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#>
+PREFIX c: <http://www.co-ode.org/ontologies/ont.owl#>
+
+SELECT DISTINCT ?supplier ?type
+WHERE {
+  ?r :relationSubject :NVIDIA ;
+     :relationObject ?supplier ;
+     :hasDependencyType ?type .
+}
+ORDER BY ?supplier

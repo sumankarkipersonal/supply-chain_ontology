@@ -1,0 +1,91 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sc:  <http://www.semanticweb.org/dell/ontologies/2026/10/supplychain#> .
+@prefix c:   <http://www.co-ode.org/ontologies/ont.owl#> .
+
+# HAND-MADE TEST EXTRACTIONS, not real LLM output.
+# Each one simulates a typical LLM mistake on a real gold passage, to check
+# that every SHACL rule fires when it should. Expected results are in the comments.
+
+sc:Run_Test a c:ExtractionRun ;
+    sc:modelName "hand-made test" ;
+    sc:promptVariant "test" .
+
+# Companies that are not in the gold data
+sc:Foxconn a c:Company ; sc:legalName "Foxconn" .
+sc:Snapdragon rdfs:label "Snapdragon (a product, not a company)" .
+
+# T1 - correct extraction. Expected: no violations.
+sc:Test_T1_Correct a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:Intel ; sc:relationObject sc:TSMC ;
+    sc:hasDependencyType c:Manufacturing ;
+    sc:supportedBy sc:Passage_INTC_P04 ;
+    sc:objectMention "TSMC" .
+
+# T2 - hallucinated supplier: Apple's passage names no supplier. Expected: R6.
+sc:Test_T2_Hallucinated a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:Apple ; sc:relationObject sc:Foxconn ;
+    sc:hasDependencyType c:Manufacturing ;
+    sc:supportedBy sc:Passage_AAPL_P01 ;
+    sc:objectMention "Foxconn" .
+
+# T3 - reversed direction: says TSMC depends on NVIDIA. Expected: R7 and R6.
+sc:Test_T3_Reversed a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:TSMC ; sc:relationObject sc:NVIDIA ;
+    sc:hasDependencyType c:Manufacturing ;
+    sc:supportedBy sc:Passage_NVDA_P02 ;
+    sc:objectMention "NVIDIA" .
+
+# T4 - self-dependency. Expected: R3 and R6.
+sc:Test_T4_SelfDependency a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:NVIDIA ; sc:relationObject sc:NVIDIA ;
+    sc:hasDependencyType c:Manufacturing ;
+    sc:supportedBy sc:Passage_NVDA_P01 ;
+    sc:objectMention "NVIDIA" .
+
+# T5 - over-read vague text: Tesla P02 names no supplier, the LLM guessed Panasonic. Expected: R6.
+sc:Test_T5_OverRead a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:Tesla ; sc:relationObject sc:Panasonic ;
+    sc:hasDependencyType c:Component ;
+    sc:supportedBy sc:Passage_TSLA_P02 ;
+    sc:objectMention "Panasonic" .
+
+# T6 - wrong entity type: a product used as the supplier. Expected: R2 and R6.
+sc:Test_T6_WrongType a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:Qualcomm ; sc:relationObject sc:Snapdragon ;
+    sc:hasDependencyType c:Manufacturing ;
+    sc:supportedBy sc:Passage_QCOM_P01 ;
+    sc:objectMention "Snapdragon" .
+
+# T7 - missing evidence passage. Expected: R5.
+sc:Test_T7_NoEvidence a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:Walmart ; sc:relationObject sc:Visa ;
+    sc:hasDependencyType c:Service ;
+    sc:objectMention "Visa" .
+
+# T8 - dependency type outside the controlled list. Expected: R4.
+sc:Test_T8_BadType a c:LLMExtractedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:Tesla ; sc:relationObject sc:Panasonic ;
+    sc:hasDependencyType c:Logistics ;
+    sc:supportedBy sc:Passage_TSLA_P01 ;
+    sc:objectMention "Panasonic" .
+
+# T9 - marked unnamed but given a supplier. Expected: R9 (twice) and R6.
+sc:Test_T9_UnnamedWithSupplier a c:LLMExtractedSupplyRelation , c:UnNamedSupplyRelation ;
+    sc:producedBy sc:Run_Test ;
+    sc:relationSubject sc:AMD ; sc:relationObject sc:Samsung ;
+    sc:hasDependencyType c:Manufacturing ;
+    sc:supportedBy sc:Passage_AMD_P02 ;
+    sc:objectMention "Samsung" .
+
+# Expected total: 13 violations across T2-T9, and none for T1 or any gold relation.

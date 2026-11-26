@@ -1,0 +1,10 @@
+CQ3*	Which dependencies are single-source, and which companies carry them?
+
+SELECT ?company ?supplier ?passage
+WHERE {
+  ?r :hasDependencyType c:SingleSource ;
+     :relationSubject ?company ;
+     :supportedBy ?passage .
+  OPTIONAL { ?r :relationObject ?supplier . }
+}
+ORDER BY ?company

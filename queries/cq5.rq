@@ -1,0 +1,11 @@
+CQ5	Which portfolios are exposed to an event at supplier Y?
+
+Portfolio and (exposedToEvent value Event_TSMC_Outage)
+
+SELECT DISTINCT ?event ?heldCompany ?supplier
+WHERE {
+  :Portfolio_Demo :hasPosition ?pos .
+  ?pos :heldIn ?heldCompany .
+  ?r :relationSubject ?heldCompany ; :relationObject ?supplier .
+  ?event :affects ?supplier .
+}
